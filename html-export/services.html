@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services – Britney's MedSpa</title>
+  <meta name="description" content="Browse our complete menu of facials, injectables, body contouring, skin rejuvenation, and wellness services — each designed to bring out your best." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Lato:wght@300;400;700&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <style>
+/* ═══ TOKENS ══════════════════════════════════════════════════════════════ */
+:root {
+  --p50:#FDFAF5;--p100:#F7F3EC;--p200:#EDE6DA;--p300:#E1D4C2;--p400:#CFBFAB;
+  --p500:#B8A48E;--p600:#9C8872;--p700:#7A6A58;--p800:#574D40;--p900:#312C26;--p950:#1A1712;
+  --t100:#F5E0D3;--t200:#E8BFA7;--t300:#D9987A;--t400:#C97655;--t500:#B05A38;--t600:#8E4629;
+  --sage100:#DDE8DB;--sage600:#4A6B44;
+  --gold100:#F3E8CE;--gold300:#D4AF6E;--gold400:#C09145;
+  --fd:'Cormorant Garamond',Georgia,serif;
+  --fb:'Lato','Helvetica Neue',sans-serif;
+  --fs:'Great Vibes',cursive;
+  --eL:cubic-bezier(0.16,1,0.3,1);
+  --eS:cubic-bezier(0.34,1.56,0.64,1);
+}
+
+/* ═══ RESET ═══════════════════════════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--p50);color:var(--p950);font-family:var(--fb);font-size:1rem;line-height:1.65;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+img{display:block;max-width:100%}
+a{text-decoration:none}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+:focus-visible{outline:2px solid var(--t500);outline-offset:2px}
+::selection{background:var(--t200);color:var(--p950)}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--p100)}
+::-webkit-scrollbar-thumb{background:var(--p300);border-radius:9999px}
+::-webkit-scrollbar-thumb:hover{background:var(--p500)}
+
+/* ═══ KEYFRAMES ═══════════════════════════════════════════════════════════ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ═══ SCROLL REVEAL ═══════════════════════════════════════════════════════ */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 800ms var(--eL),transform 800ms var(--eL)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+/* ═══ SKIP LINK ═══════════════════════════════════════════════════════════ */
+.skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.skip-link:focus{position:absolute;left:1rem;top:1rem;width:auto;height:auto;background:var(--t500);color:#fff;padding:.5rem 1rem;border-radius:.25rem;z-index:9999}
+
+/* ═══ NAV ═════════════════════════════════════════════════════════════════ */
+.nav{position:sticky;top:0;z-index:300;display:flex;align-items:center;height:64px;background:var(--p950);padding:0 1.5rem}
+@media(min-width:768px){.nav{height:80px;padding:0 2.5rem}}
+.nav-logo{font-family:var(--fs);font-size:2rem;color:var(--p100);line-height:1}
+.nav-desktop{display:none;align-items:center;gap:2rem;margin-left:auto}
+@media(min-width:768px){.nav-desktop{display:flex}}
+.nav-link{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--p400);transition:color 200ms}
+.nav-link:hover{color:var(--p100)}
+.nav-link.active{color:var(--t300)}
+.nav-hamburger{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:40px;height:40px;margin-left:auto;flex-shrink:0}
+@media(min-width:768px){.nav-hamburger{display:none}}
+.hbar{width:24px;height:2px;background:var(--p100);border-radius:2px;transition:transform 300ms,opacity 300ms;display:block}
+.nav-hamburger.open .hbar:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.nav-hamburger.open .hbar:nth-child(2){opacity:0}
+.nav-hamburger.open .hbar:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.nav-mobile{display:none;position:fixed;inset:0;top:64px;z-index:299;flex-direction:column;align-items:center;gap:2rem;background:var(--p950);padding-top:4rem}
+.nav-mobile.open{display:flex}
+.nav-mobile-link{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--p400);transition:color 200ms}
+.nav-mobile-link:hover{color:var(--p100)}
+.nav-mobile-link.active{color:var(--t300)}
+
+/* ═══ BUTTONS ═════════════════════════════════════════════════════════════ */
+.btn{display:inline-flex;align-items:center;justify-content:center;font-family:var(--fb);font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:.75rem 1.75rem;border-radius:.25rem;cursor:pointer;transition:all 200ms;white-space:nowrap;text-decoration:none}
+.btn-sm{font-size:10px;padding:.5rem 1.25rem}
+.btn-lg{font-size:12px;padding:1rem 2.5rem}
+.btn-primary{background:var(--t500);color:#fff;border:1px solid transparent}
+.btn-primary:hover{background:var(--t600)}
+.btn-secondary{background:var(--p100);color:var(--p950);border:1px solid transparent}
+.btn-secondary:hover{background:var(--p200)}
+.btn-ghost{background:transparent;color:var(--p100);border:1px solid rgba(253,250,245,.3)}
+.btn-ghost:hover{background:rgba(253,250,245,.1)}
+.btn-accent-outline{background:transparent;color:var(--t300);border:1px solid var(--t500)}
+.btn-accent-outline:hover{background:rgba(176,90,56,.1)}
+.btn-book-sm{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t500);border:1px solid var(--t300);background:transparent;padding:.35rem .9rem;border-radius:.25rem;cursor:pointer;transition:all 200ms;white-space:nowrap}
+.btn-book-sm:hover{background:var(--t100)}
+.btn-book-sm--light{color:var(--t300);border-color:rgba(217,152,122,.4)}
+.btn-book-sm--light:hover{background:rgba(176,90,56,.15)}
+
+/* ═══ BADGE ═══════════════════════════════════════════════════════════════ */
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;padding:2px 8px;border-radius:9999px}
+.badge-gold{background:var(--gold100);color:var(--gold400);border:1px solid var(--gold300)}
+.badge-dot::before{content:'';display:inline-block;width:5px;height:5px;background:var(--gold400);border-radius:50%}
+
+/* ═══ HERO ════════════════════════════════════════════════════════════════ */
+.hero{position:relative;display:flex;align-items:center;overflow:hidden;background:var(--p950);min-height:50vh}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45}
+.hero-glow{pointer-events:none;position:absolute;inset:0;background:radial-gradient(ellipse at 80% 20%,rgba(176,90,56,.15) 0%,transparent 60%),radial-gradient(ellipse at 20% 80%,rgba(74,107,68,.1) 0%,transparent 60%)}
+.hero-content{position:relative;z-index:10;width:100%;max-width:1152px;margin:0 auto;padding:6rem 1.5rem}
+@media(min-width:768px){.hero-content{padding:6rem 2.5rem}}
+.hero-inner{max-width:520px}
+.hero-eyebrow{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.2em;color:var(--t300);animation:fadeUp 800ms var(--eL) 0ms both}
+.hero-h1{margin-top:1rem;font-family:var(--fd);font-size:2.25rem;font-weight:300;line-height:1.2;color:var(--p100);animation:fadeUp 800ms var(--eL) 100ms both}
+@media(min-width:768px){.hero-h1{font-size:3rem}}
+.hero-h1 em{font-style:italic;font-weight:300}
+.hero-body{margin-top:1.25rem;max-width:44ch;font-size:1rem;line-height:1.65;color:var(--p500);animation:fadeUp 800ms var(--eL) 200ms both}
+
+/* ═══ MARQUEE ═════════════════════════════════════════════════════════════ */
+.marquee-strip{display:flex;align-items:center;height:48px;overflow:hidden;background:var(--p950)}
+.marquee-track{display:flex;gap:1.5rem;animation:marquee 20s linear infinite;white-space:nowrap;flex-shrink:0}
+.marquee-item{display:inline-flex;align-items:center;gap:1.5rem;white-space:nowrap}
+.marquee-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.2em;color:var(--p500)}
+.marquee-dot{color:var(--t400);font-size:.75rem}
+
+/* ═══ SERVICE LIST ITEM ═══════════════════════════════════════════════════ */
+.sli{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;border-bottom:1px solid rgba(0,0,0,.08);padding:1.25rem 0}
+.sli:last-child{border-bottom:none}
+.sli--dark{border-bottom-color:rgba(255,255,255,.08)}
+.sli-info{flex:1}
+.sli-name-row{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.sli-name{font-family:var(--fd);font-size:1.125rem;font-weight:500}
+.sli-desc{margin-top:.25rem;font-size:.875rem;line-height:1.65;opacity:.7}
+.sli-dur{margin-top:.375rem;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;opacity:.5}
+.sli-actions{display:flex;flex-direction:column;align-items:flex-end;gap:.5rem;padding-top:.25rem;flex-shrink:0}
+.sli-price{font-family:var(--fd);font-size:1.25rem;font-weight:500;color:var(--t500)}
+.sli--dark .sli-price{color:var(--t300)}
+
+/* ═══ BANNER LAYOUT ═══════════════════════════════════════════════════════ */
+.sc-banner-hero{position:relative;height:40vh;overflow:hidden}
+@media(min-width:768px){.sc-banner-hero{height:50vh}}
+.sc-banner-img{width:100%;height:100%;object-fit:cover}
+.sc-banner-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(26,23,18,.2),rgba(26,23,18,.6))}
+.sc-banner-text{position:absolute;bottom:2rem;left:1.5rem}
+@media(min-width:768px){.sc-banner-text{bottom:3rem;left:2.5rem}}
+.sc-banner-script{font-family:var(--fs);font-size:1.25rem;color:var(--p200)}
+.sc-banner-title{margin-top:.25rem;font-family:var(--fd);font-size:2.5rem;font-weight:300;color:#fff}
+@media(min-width:768px){.sc-banner-title{font-size:3rem}}
+.sc-banner-body{background:var(--p50)}
+.sc-banner-grid{display:grid;gap:3rem;max-width:1152px;margin:0 auto;padding:4rem 1.5rem 5rem;color:var(--p950)}
+@media(min-width:768px){.sc-banner-grid{grid-template-columns:1fr 1.5fr;padding:5rem 2.5rem}}
+.sc-banner-desc{font-size:1rem;line-height:1.65;color:var(--p700)}
+
+/* ═══ DARK REVERSE LAYOUT ═════════════════════════════════════════════════ */
+.sc-dark{background:var(--p950);color:var(--p100)}
+.sc-dark-grid{display:grid;gap:3rem;max-width:1152px;margin:0 auto;padding:5rem 1.5rem}
+@media(min-width:768px){.sc-dark-grid{grid-template-columns:1.5fr 1fr;padding:7rem 2.5rem}}
+.sc-dark-script{font-family:var(--fs);font-size:1.25rem;color:var(--t400)}
+.sc-dark-title{margin-top:.5rem;font-family:var(--fd);font-size:2.5rem;font-weight:300}
+@media(min-width:768px){.sc-dark-title{font-size:3rem}}
+.sc-dark-desc{margin-top:1rem;max-width:32rem;font-size:1rem;line-height:1.65;color:var(--p500)}
+.sc-dark-services{margin-top:2.5rem}
+.sc-dark-img-wrap{display:none;position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:1rem}
+@media(min-width:768px){.sc-dark-img-wrap{display:block}}
+.sc-dark-img{width:100%;height:100%;object-fit:cover}
+
+/* ═══ MAGAZINE LAYOUT ═════════════════════════════════════════════════════ */
+.sc-magazine{background:var(--p50);padding:5rem 1.5rem}
+@media(min-width:768px){.sc-magazine{padding:7rem 2.5rem}}
+.sc-magazine-inner{max-width:1152px;margin:0 auto}
+.sc-magazine-spread{position:relative;overflow:hidden;border-radius:1rem}
+.sc-magazine-img-wrap{position:relative;aspect-ratio:16/7}
+@media(min-width:768px){.sc-magazine-img-wrap{aspect-ratio:21/9}}
+.sc-magazine-img{width:100%;height:100%;object-fit:cover}
+.sc-magazine-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(26,23,18,.8),rgba(26,23,18,.4),transparent)}
+.sc-magazine-text{position:absolute;bottom:2rem;left:2rem;top:2rem;display:flex;flex-direction:column;justify-content:flex-end;max-width:28rem}
+@media(min-width:768px){.sc-magazine-text{bottom:3rem;left:3rem;top:3rem}}
+.sc-magazine-script{font-family:var(--fs);font-size:1.25rem;color:var(--t300)}
+.sc-magazine-title{margin-top:.5rem;font-family:var(--fd);font-size:1.875rem;font-weight:300;color:#fff}
+@media(min-width:768px){.sc-magazine-title{font-size:3rem}}
+.sc-magazine-desc{margin-top:.75rem;font-size:.875rem;line-height:1.65;color:var(--p300)}
+@media(min-width:768px){.sc-magazine-desc{font-size:1rem}}
+.sc-magazine-cards{display:grid;gap:2rem;margin-top:3rem}
+@media(min-width:768px){.sc-magazine-cards{grid-template-columns:1fr 1fr}}
+.svc-card{background:#fff;border-radius:1rem;padding:1.5rem;box-shadow:0 2px 4px rgba(44,33,24,.08)}
+.svc-card-header{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.svc-card-name{font-family:var(--fd);font-size:1.125rem;font-weight:500;color:var(--p950)}
+.svc-card-desc{margin-top:.5rem;font-size:.875rem;line-height:1.65;color:var(--p700)}
+.svc-card-footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--p200);margin-top:1rem;padding-top:1rem}
+.svc-card-dur{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--p500)}
+.svc-card-price{font-family:var(--fd);font-size:1.25rem;font-weight:500;color:var(--t500)}
+
+/* ═══ FEATURED GRID LAYOUT ════════════════════════════════════════════════ */
+.sc-featured{padding:5rem 1.5rem}
+@media(min-width:768px){.sc-featured{padding:7rem 2.5rem}}
+.sc-featured-inner{max-width:1152px;margin:0 auto}
+.sc-featured-header{text-align:center}
+.sc-featured-script{font-family:var(--fs);font-size:1.25rem;color:var(--t500)}
+.sc-featured-title{margin-top:.5rem;font-family:var(--fd);font-size:2.5rem;font-weight:300;color:var(--p950)}
+@media(min-width:768px){.sc-featured-title{font-size:3rem}}
+.sc-featured-desc{margin:1rem auto 0;max-width:40rem;font-size:1rem;line-height:1.65;color:var(--p700)}
+.sc-spotlight{margin-top:3rem;background:var(--p100);border-radius:1rem;overflow:hidden}
+@media(min-width:768px){.sc-spotlight{display:grid;grid-template-columns:1fr 1fr}}
+.sc-spotlight-img-wrap{position:relative;aspect-ratio:4/3}
+@media(min-width:768px){.sc-spotlight-img-wrap{aspect-ratio:auto}}
+.sc-spotlight-img{width:100%;height:100%;object-fit:cover}
+.sc-spotlight-body{display:flex;flex-direction:column;justify-content:center;padding:2rem}
+@media(min-width:768px){.sc-spotlight-body{padding:3rem}}
+.sc-spotlight-name{margin-top:1rem;font-family:var(--fd);font-size:1.5rem;font-weight:500;color:var(--p950)}
+@media(min-width:768px){.sc-spotlight-name{font-size:1.875rem}}
+.sc-spotlight-desc{margin-top:.75rem;font-size:1rem;line-height:1.65;color:var(--p700)}
+.sc-spotlight-pricing{display:flex;align-items:center;gap:1rem;margin-top:1.5rem}
+.sc-spotlight-price{font-family:var(--fd);font-size:1.875rem;font-weight:300;color:var(--t500)}
+.sc-spotlight-dur{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--p500)}
+.sc-rest-grid{display:grid;gap:1.5rem;margin-top:2.5rem}
+@media(min-width:640px){.sc-rest-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){.sc-rest-grid{grid-template-columns:repeat(3,1fr)}}
+
+/* ═══ MENU LIST LAYOUT ════════════════════════════════════════════════════ */
+.sc-menu{background:var(--p100);padding:5rem 1.5rem}
+@media(min-width:768px){.sc-menu{padding:7rem 2.5rem}}
+.sc-menu-ornament{display:flex;align-items:center;gap:1rem;color:var(--p400);max-width:48rem;margin:0 auto 2rem}
+.sc-menu-ornament::before,.sc-menu-ornament::after{content:'';flex:1;height:1px;background:var(--p300)}
+.sc-menu-ornament-sym{color:var(--t400)}
+.sc-menu-header{text-align:center;max-width:48rem;margin:0 auto}
+.sc-menu-script{font-family:var(--fs);font-size:1.25rem;color:var(--t500)}
+.sc-menu-title{margin-top:.5rem;font-family:var(--fd);font-size:2.5rem;font-weight:300;color:var(--p950)}
+@media(min-width:768px){.sc-menu-title{font-size:3rem}}
+.sc-menu-desc{margin:1rem auto 0;max-width:32rem;font-size:1rem;line-height:1.65;color:var(--p700)}
+.sc-menu-list{max-width:40rem;margin:3rem auto 0}
+.sc-menu-item{border-bottom:1px solid var(--p300);padding:1.5rem 0}
+.sc-menu-item:last-child{border-bottom:none}
+.sc-menu-item-top{display:flex;align-items:baseline;gap:.5rem}
+.sc-menu-item-name{font-family:var(--fd);font-size:1.25rem;font-weight:500;color:var(--p950)}
+.sc-menu-dots{flex:1;border-bottom:1px dotted var(--p400)}
+.sc-menu-price{font-family:var(--fd);font-size:1.25rem;font-weight:500;color:var(--t500)}
+.sc-menu-item-desc{margin-top:.5rem;font-size:.875rem;line-height:1.65;color:var(--p700)}
+.sc-menu-item-dur{margin-top:.25rem;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--p500)}
+
+/* ═══ BOOKING CTA ═════════════════════════════════════════════════════════ */
+.booking-cta{background:var(--p950);padding:5rem 1.5rem;text-align:center}
+@media(min-width:768px){.booking-cta{padding:7rem 2.5rem}}
+.booking-cta-inner{max-width:42rem;margin:0 auto}
+.cta-script{font-family:var(--fs);font-size:1.5rem;color:var(--t400)}
+.cta-title{margin-top:1rem;font-family:var(--fd);font-size:1.875rem;font-weight:300;line-height:1.35;color:var(--p100)}
+@media(min-width:768px){.cta-title{font-size:2.25rem}}
+@media(min-width:1024px){.cta-title{font-size:3rem}}
+.cta-body{margin-top:1.25rem;font-size:1rem;line-height:1.65;color:var(--p500)}
+.cta-btn{margin-top:2rem}
+
+/* ═══ FOOTER ══════════════════════════════════════════════════════════════ */
+.footer{background:var(--p950);padding:4rem 1.5rem 2rem}
+@media(min-width:768px){.footer{padding:4rem 2.5rem 2rem}}
+.footer-inner{max-width:1152px;margin:0 auto}
+.footer-grid{display:grid;gap:3rem}
+@media(min-width:768px){.footer-grid{grid-template-columns:repeat(3,1fr)}}
+.footer-logo{font-family:var(--fs);font-size:1.875rem;color:var(--p100);display:inline-block}
+.footer-tagline{margin-top:.75rem;font-size:.875rem;line-height:1.65;color:var(--p500)}
+.footer-loc{margin-top:1rem;font-size:.75rem;color:var(--p600)}
+.footer-heading{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--p400)}
+.footer-links{list-style:none;margin-top:1rem;display:flex;flex-direction:column;gap:.75rem}
+.footer-link{font-size:.875rem;color:var(--p500);transition:color 200ms}
+.footer-link:hover{color:var(--p100)}
+.footer-contact{list-style:none;margin-top:1rem;display:flex;flex-direction:column;gap:.75rem}
+.footer-contact li{font-size:.875rem;color:var(--p500)}
+.footer-socials{display:flex;gap:1rem;margin-top:1.5rem}
+.footer-social{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--p600);transition:color 200ms}
+.footer-social:hover{color:var(--t400)}
+.footer-bottom{margin-top:3rem;border-top:1px solid var(--p800);padding-top:1.5rem;text-align:center}
+.footer-copy{font-size:.75rem;color:var(--p600)}
+
+/* ═══ BOOKING MODAL ═══════════════════════════════════════════════════════ */
+.booking-dialog{margin:auto;width:calc(100% - 2rem);max-width:32rem;border:none;border-radius:1rem;padding:0;box-shadow:0 24px 64px rgba(44,33,24,.18)}
+.booking-dialog::backdrop{background:rgba(26,23,18,.6);backdrop-filter:blur(4px)}
+.dialog-inner{padding:2rem}
+@media(min-width:768px){.dialog-inner{padding:2.5rem}}
+.dialog-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:2rem}
+.dialog-eyebrow{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.2em;color:var(--t500)}
+.dialog-title{margin-top:.25rem;font-family:var(--fd);font-size:1.5rem;font-weight:500;color:var(--p950)}
+.dialog-close{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;color:var(--p500);transition:background 200ms,color 200ms;flex-shrink:0}
+.dialog-close:hover{background:var(--p100);color:var(--p950)}
+.booking-form{display:flex;flex-direction:column;gap:1.25rem}
+.form-field{display:flex;flex-direction:column;gap:6px}
+.form-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--p700)}
+.form-input,.form-select,.form-textarea{width:100%;padding:.75rem 1rem;border:1px solid var(--p300);border-radius:.5rem;background:#fff;font-family:var(--fb);font-size:.9375rem;color:var(--p950);transition:border-color 200ms,box-shadow 200ms;-webkit-appearance:none}
+.form-input::placeholder,.form-textarea::placeholder{color:var(--p500)}
+.form-input:focus,.form-select:focus,.form-textarea:focus{outline:none;border-color:var(--t500);box-shadow:0 0 0 3px var(--t100)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-textarea{resize:vertical}
+.booking-success{text-align:center;padding:2rem 0}
+.success-icon{display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:var(--sage100);margin:0 auto 1rem;color:var(--sage600)}
+.success-title{font-family:var(--fd);font-size:1.25rem;font-weight:500;color:var(--p950)}
+.success-body{margin-top:.5rem;font-size:.875rem;color:var(--p700)}
+.success-btn{margin-top:1.5rem}
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- ══ NAV ══════════════════════════════════════════════════════════════ -->
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="nav-logo">Britney's</a>
+    <div class="nav-desktop">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="services.html" class="nav-link active" aria-current="page">Services</a>
+      <a href="about.html" class="nav-link">About</a>
+      <button class="btn btn-sm btn-accent-outline" onclick="openBookingModal()">Book Now</button>
+    </div>
+    <button class="nav-hamburger" id="hamburger" aria-expanded="false" aria-label="Toggle navigation menu">
+      <span class="hbar"></span>
+      <span class="hbar"></span>
+      <span class="hbar"></span>
+    </button>
+  </nav>
+  <div class="nav-mobile" id="nav-mobile" role="dialog" aria-label="Mobile navigation">
+    <a href="index.html" class="nav-mobile-link" style="animation:fadeUp 400ms var(--eL) 0ms both">Home</a>
+    <a href="services.html" class="nav-mobile-link active" style="animation:fadeUp 400ms var(--eL) 80ms both" aria-current="page">Services</a>
+    <a href="about.html" class="nav-mobile-link" style="animation:fadeUp 400ms var(--eL) 160ms both">About</a>
+    <button class="btn btn-accent-outline" style="animation:fadeUp 400ms var(--eL) 240ms both" onclick="openBookingModal();closeMobileNav()">Book Now</button>
+  </div>
+
+  <!-- ══ MAIN ══════════════════════════════════════════════════════════════ -->
+  <main id="main-content">
+
+    <!-- Hero -->
+    <section class="hero">
+      <img src="https://images.pexels.com/photos/3757952/pexels-photo-3757952.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop" alt="" class="hero-bg" />
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-content">
+        <div class="hero-inner">
+          <p class="hero-eyebrow">Our Treatments</p>
+          <h1 class="hero-h1">Luxury Treatments, Exceptional <em>Results</em></h1>
+          <p class="hero-body">Browse our complete menu of facials, injectables, body contouring, skin rejuvenation, and wellness services — each designed to bring out your best.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee-strip" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-item"><span class="marquee-label">Facials</span><span class="marquee-dot">✦</span></span>
+        <span class="marquee-item"><span class="marquee-label">Injectables</span><span class="marquee-dot">✦</span></span>
+        <span class="marquee-item"><span class="marquee-label">Body Contouring</span><span class="marquee-dot">✦</span></span>
+        <span class="marquee-item"><span class="marquee-label">Skin Rejuvenation</span><span class="marquee-dot">✦</span></span>
+        <span class="marquee-item"><span class="marquee-label">Wellness</span><span class="marquee-dot">✦</span></span>
+        <span class="marquee-item"><span class="marquee-label">HydraFacial</span><span class="marquee-dot">✦</span></span>
+        <span class="marquee-item"><span class="marquee-label">Botox</span><span class="marquee-dot">✦</span></span>
+        <span class="marquee-item"><span class="marquee-label">Microneedling</span><span class="marquee-dot">✦</span></span>
+        <span class="marquee-item"><span class="marquee-label">CoolSculpting</span><span class="marquee-dot">✦</span></span>
+        <span class="marquee-item"><span class="marquee-label">Chemical Peels</span><span class="marquee-dot">✦</span></span>
+        <span class="marquee-item"><span class="marquee-label">Facials</span><span class="marquee-dot">✦</span></span>
+        <span class="marquee-item"><span class="marquee-label">Injectables</span><span class="marquee-dot">✦</span></span>
+        <span class="marquee-item"><span class="marquee-label">Body Contouring</span><span class="marquee-dot">✦</span></span>
+        <span class="marquee-item"><span class="marquee-label">Skin Rejuvenation</span><span class="marquee-dot">✦</span></span>
+        <span class="marquee-item"><span class="marquee-label">Wellness</span><span class="marquee-dot">✦</span></span>
+        <span class="marquee-item"><span class="marquee-label">HydraFacial</span><span class="marquee-dot">✦</span></span>
+        <span class="marquee-item"><span class="marquee-label">Botox</span><span class="marquee-dot">✦</span></span>
+        <span class="marquee-item"><span class="marquee-label">Microneedling</span><span class="marquee-dot">✦</span></span>
+        <span class="marquee-item"><span class="marquee-label">CoolSculpting</span><span class="marquee-dot">✦</span></span>
+        <span class="marquee-item"><span class="marquee-label">Chemical Peels</span><span class="marquee-dot">✦</span></span>
+      </div>
+    </div>
+
+    <!-- ── FACIALS – Banner Layout ────────────────────────────────────────── -->
+    <section>
+      <div class="sc-banner-hero">
+        <img src="https://images.pexels.com/photos/3764013/pexels-photo-3764013.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Facials" class="sc-banner-img" />
+        <div class="sc-banner-overlay"></div>
+        <div class="sc-banner-text">
+          <p class="sc-banner-script">radiant skin starts here</p>
+          <h2 class="sc-banner-title">Facials</h2>
+        </div>
+      </div>
+      <div class="sc-banner-body">
+        <div class="sc-banner-grid">
+          <p class="sc-banner-desc">Our signature facials combine the latest in skincare science with a deeply relaxing experience. Each treatment is customized to your skin's unique needs, leaving you refreshed, glowing, and rejuvenated.</p>
+          <div>
+            <div class="sli">
+              <div class="sli-info">
+                <div class="sli-name-row"><span class="sli-name">Signature HydraFacial</span><span class="badge badge-gold">Popular</span></div>
+                <p class="sli-desc">A multi-step treatment that cleanses, exfoliates, and hydrates the skin using vortex technology. Suitable for all skin types.</p>
+                <p class="sli-dur">60 min</p>
+              </div>
+              <div class="sli-actions"><span class="sli-price">$175</span><button class="btn-book-sm" onclick="openBookingModal('Signature HydraFacial')">Book</button></div>
+            </div>
+            <div class="sli">
+              <div class="sli-info">
+                <div class="sli-name-row"><span class="sli-name">Brightening Vitamin C Facial</span></div>
+                <p class="sli-desc">Targets dullness and uneven skin tone with a high-potency Vitamin C infusion. Leaves skin glowing and luminous.</p>
+                <p class="sli-dur">50 min</p>
+              </div>
+              <div class="sli-actions"><span class="sli-price">$145</span><button class="btn-book-sm" onclick="openBookingModal('Brightening Vitamin C Facial')">Book</button></div>
+            </div>
+            <div class="sli">
+              <div class="sli-info">
+                <div class="sli-name-row"><span class="sli-name">Anti-Aging Collagen Facial</span><span class="badge badge-gold">Popular</span></div>
+                <p class="sli-desc">Stimulates collagen production to firm and plump the skin. Ideal for fine lines and loss of elasticity.</p>
+                <p class="sli-dur">60 min</p>
+              </div>
+              <div class="sli-actions"><span class="sli-price">$165</span><button class="btn-book-sm" onclick="openBookingModal('Anti-Aging Collagen Facial')">Book</button></div>
+            </div>
+            <div class="sli">
+              <div class="sli-info">
+                <div class="sli-name-row"><span class="sli-name">Acne Clarifying Facial</span></div>
+                <p class="sli-desc">Deep-cleansing treatment designed to reduce breakouts, unclog pores, and calm inflammation.</p>
+                <p class="sli-dur">50 min</p>
+              </div>
+              <div class="sli-actions"><span class="sli-price">$135</span><button class="btn-book-sm" onclick="openBookingModal('Acne Clarifying Facial')">Book</button></div>
+            </div>
+            <div class="sli">
+              <div class="sli-info">
+                <div class="sli-name-row"><span class="sli-name">LED Light Therapy Facial</span></div>
+                <p class="sli-desc">Uses red and blue light wavelengths to target acne, redness, and signs of aging. Gentle and non-invasive.</p>
+                <p class="sli-dur">45 min</p>
+              </div>
+              <div class="sli-actions"><span class="sli-price">$120</span><button class="btn-book-sm" onclick="openBookingModal('LED Light Therapy Facial')">Book</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── INJECTABLES – Dark Reverse Layout ─────────────────────────────── -->
+    <section class="sc-dark">
+      <div class="sc-dark-grid">
+        <div>
+          <p class="sc-dark-script">subtle artistry, striking results</p>
+          <h2 class="sc-dark-title">Injectables</h2>
+          <p class="sc-dark-desc">From smoothing fine lines to sculpting your ideal profile, our expert injectors deliver natural-looking results with the highest standards of safety and precision.</p>
+          <div class="sc-dark-services">
+            <div class="sli sli--dark">
+              <div class="sli-info">
+                <div class="sli-name-row"><span class="sli-name">Botox – Forehead</span><span class="badge badge-gold">Popular</span></div>
+                <p class="sli-desc">Smooths horizontal forehead lines with precision-placed botulinum toxin injections.</p>
+                <p class="sli-dur">30 min</p>
+              </div>
+              <div class="sli-actions"><span class="sli-price">$299</span><button class="btn-book-sm btn-book-sm--light" onclick="openBookingModal('Botox – Forehead')">Book</button></div>
+            </div>
+            <div class="sli sli--dark">
+              <div class="sli-info">
+                <div class="sli-name-row"><span class="sli-name">Botox – Crow's Feet</span></div>
+                <p class="sli-desc">Softens fine lines around the eyes for a refreshed and youthful appearance.</p>
+                <p class="sli-dur">20 min</p>
+              </div>
+              <div class="sli-actions"><span class="sli-price">$249</span><button class="btn-book-sm btn-book-sm--light" onclick="openBookingModal('Botox – Crow\'s Feet')">Book</button></div>
+            </div>
+            <div class="sli sli--dark">
+              <div class="sli-info">
+                <div class="sli-name-row"><span class="sli-name">Botox – Glabellar Lines (11s)</span><span class="badge badge-gold">Popular</span></div>
+                <p class="sli-desc">Targets the frown lines between the brows for a relaxed and open expression.</p>
+                <p class="sli-dur">20 min</p>
+              </div>
+              <div class="sli-actions"><span class="sli-price">$249</span><button class="btn-book-sm btn-book-sm--light" onclick="openBookingModal('Botox – Glabellar Lines (11s)')">Book</button></div>
+            </div>
+            <div class="sli sli--dark">
+              <div class="sli-info">
+                <div class="sli-name-row"><span class="sli-name">Lip Filler</span><span class="badge badge-gold">Popular</span></div>
+                <p class="sli-desc">Adds volume, definition, and symmetry to the lips using hyaluronic acid filler.</p>
+                <p class="sli-dur">30 min</p>
+              </div>
+              <div class="sli-actions"><span class="sli-price">$549</span><button class="btn-book-sm btn-book-sm--light" onclick="openBookingModal('Lip Filler')">Book</button></div>
+            </div>
+            <div class="sli sli--dark">
+              <div class="sli-info">
+                <div class="sli-name-row"><span class="sli-name">Cheek Filler</span></div>
+                <p class="sli-desc">Restores or enhances cheek volume for a lifted, contoured look.</p>
+                <p class="sli-dur">45 min</p>
+              </div>
+              <div class="sli-actions"><span class="sli-price">$649</span><button class="btn-book-sm btn-book-sm--light" onclick="openBookingModal('Cheek Filler')">Book</button></div>
+            </div>
+            <div class="sli sli--dark">
+              <div class="sli-info">
+                <div class="sli-name-row"><span class="sli-name">Jawline Filler</span></div>
+                <p class="sli-desc">Defines and sharpens the jawline using strategic filler placement.</p>
+                <p class="sli-dur">45 min</p>
+              </div>
+              <div class="sli-actions"><span class="sli-price">$699</span><button class="btn-book-sm btn-book-sm--light" onclick="openBookingModal('Jawline Filler')">Book</button></div>
+            </div>
+            <div class="sli sli--dark">
+              <div class="sli-info">
+                <div class="sli-name-row"><span class="sli-name">Under-Eye Filler (Tear Trough)</span></div>
+                <p class="sli-desc">Addresses hollowness and dark circles under the eyes for a well-rested appearance.</p>
+                <p class="sli-dur">30 min</p>
+              </div>
+              <div class="sli-actions"><span class="sli-price">$599</span><button class="btn-book-sm btn-book-sm--light" onclick="openBookingModal('Under-Eye Filler (Tear Trough)')">Book</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="sc-dark-img-wrap">
+          <img src="https://images.pexels.com/photos/5069432/pexels-photo-5069432.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Injectables" class="sc-dark-img" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ── BODY CONTOURING – Magazine Layout ─────────────────────────────── -->
+    <section class="sc-magazine">
+      <div class="sc-magazine-inner">
+        <div class="sc-magazine-spread">
+          <div class="sc-magazine-img-wrap">
+            <img src="https://images.pexels.com/photos/5240677/pexels-photo-5240677.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Body Contouring" class="sc-magazine-img" />
+            <div class="sc-magazine-overlay"></div>
+            <div class="sc-magazine-text">
+              <p class="sc-magazine-script">sculpt your confidence</p>
+              <h2 class="sc-magazine-title">Body Contouring</h2>
+              <p class="sc-magazine-desc">Non-invasive body sculpting and skin tightening treatments that help you achieve the silhouette you've always wanted — without surgery or downtime.</p>
+            </div>
+          </div>
+        </div>
+        <div class="sc-magazine-cards">
+          <div class="svc-card">
+            <div class="svc-card-header"><span class="svc-card-name">CoolSculpting – Abdomen</span><span class="badge badge-gold">Popular</span></div>
+            <p class="svc-card-desc">Non-surgical fat reduction treatment that freezes and eliminates stubborn fat cells in the abdominal area.</p>
+            <div class="svc-card-footer"><span class="svc-card-dur">60 min</span><span class="svc-card-price">$799</span></div>
+          </div>
+          <div class="svc-card">
+            <div class="svc-card-header"><span class="svc-card-name">CoolSculpting – Flanks (Love Handles)</span></div>
+            <p class="svc-card-desc">Targets and reduces fat along the sides and waist for a slimmer silhouette.</p>
+            <div class="svc-card-footer"><span class="svc-card-dur">60 min</span><span class="svc-card-price">$699</span></div>
+          </div>
+          <div class="svc-card">
+            <div class="svc-card-header"><span class="svc-card-name">Body Sculpting Wrap</span></div>
+            <p class="svc-card-desc">A detoxifying and firming body wrap that tightens skin and reduces the appearance of cellulite.</p>
+            <div class="svc-card-footer"><span class="svc-card-dur">75 min</span><span class="svc-card-price">$225</span></div>
+          </div>
+          <div class="svc-card">
+            <div class="svc-card-header"><span class="svc-card-name">Radio Frequency Skin Tightening</span><span class="badge badge-gold">Popular</span></div>
+            <p class="svc-card-desc">Uses RF energy to heat deep layers of skin, stimulating collagen and tightening loose or sagging areas.</p>
+            <div class="svc-card-footer"><span class="svc-card-dur">60 min</span><span class="svc-card-price">$350</span></div>
+          </div>
+        </div>
+        <div style="margin-top:2rem;text-align:center">
+          <button class="btn btn-primary" onclick="openBookingModal()">Book Body Contouring</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SKIN REJUVENATION – Featured Grid Layout ───────────────────────── -->
+    <section class="sc-featured">
+      <div class="sc-featured-inner">
+        <div class="sc-featured-header">
+          <p class="sc-featured-script">reveal your best skin</p>
+          <h2 class="sc-featured-title">Skin Rejuvenation</h2>
+          <p class="sc-featured-desc">Advanced treatments that go beneath the surface to stimulate collagen, reduce pigmentation, and unveil dramatically smoother, more youthful skin.</p>
+        </div>
+        <!-- Featured: Microneedling (first popular) -->
+        <div class="sc-spotlight">
+          <div class="sc-spotlight-img-wrap">
+            <img src="https://images.pexels.com/photos/3997989/pexels-photo-3997989.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Microneedling" class="sc-spotlight-img" />
+          </div>
+          <div class="sc-spotlight-body">
+            <span class="badge badge-gold badge-dot">Featured Treatment</span>
+            <h3 class="sc-spotlight-name">Microneedling</h3>
+            <p class="sc-spotlight-desc">Creates micro-channels in the skin to stimulate collagen and elastin production. Improves texture, scars, and pores.</p>
+            <div class="sc-spotlight-pricing">
+              <span class="sc-spotlight-price">$350</span>
+              <span class="sc-spotlight-dur">60 min</span>
+            </div>
+            <div style="margin-top:1.5rem"><button class="btn btn-primary" onclick="openBookingModal('Microneedling')">Book This Treatment</button></div>
+          </div>
+        </div>
+        <!-- Rest of services -->
+        <div class="sc-rest-grid">
+          <div class="svc-card">
+            <div class="svc-card-header"><span class="svc-card-name">Microneedling with PRP</span><span class="badge badge-gold">Popular</span></div>
+            <p class="svc-card-desc">Combines microneedling with platelet-rich plasma for enhanced skin regeneration and glow.</p>
+            <div class="svc-card-footer"><span class="svc-card-dur">90 min</span><span class="svc-card-price">$550</span></div>
+          </div>
+          <div class="svc-card">
+            <div class="svc-card-header"><span class="svc-card-name">Chemical Peel – Light</span></div>
+            <p class="svc-card-desc">A superficial peel using AHA/BHA acids to refresh skin tone and texture with minimal downtime.</p>
+            <div class="svc-card-footer"><span class="svc-card-dur">30 min</span><span class="svc-card-price">$120</span></div>
+          </div>
+          <div class="svc-card">
+            <div class="svc-card-header"><span class="svc-card-name">Chemical Peel – Medium</span></div>
+            <p class="svc-card-desc">A TCA-based peel targeting deeper pigmentation, fine lines, and sun damage.</p>
+            <div class="svc-card-footer"><span class="svc-card-dur">45 min</span><span class="svc-card-price">$225</span></div>
+          </div>
+          <div class="svc-card">
+            <div class="svc-card-header"><span class="svc-card-name">Laser Skin Resurfacing</span></div>
+            <p class="svc-card-desc">Fractional laser treatment that reduces wrinkles, sun spots, and acne scars for dramatically smoother skin.</p>
+            <div class="svc-card-footer"><span class="svc-card-dur">60 min</span><span class="svc-card-price">$499</span></div>
+          </div>
+          <div class="svc-card">
+            <div class="svc-card-header"><span class="svc-card-name">IPL Photofacial</span><span class="badge badge-gold">Popular</span></div>
+            <p class="svc-card-desc">Intense Pulsed Light therapy that targets sun damage, redness, and broken capillaries for even skin tone.</p>
+            <div class="svc-card-footer"><span class="svc-card-dur">45 min</span><span class="svc-card-price">$299</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── WELLNESS & ADD-ONS – Menu List Layout ─────────────────────────── -->
+    <section class="sc-menu">
+      <div class="sc-menu-ornament"><span class="sc-menu-ornament-sym">✦</span></div>
+      <div class="sc-menu-header">
+        <p class="sc-menu-script">complete your experience</p>
+        <h2 class="sc-menu-title">Wellness &amp; Add-Ons</h2>
+        <p class="sc-menu-desc">Enhance any treatment with our curated add-ons, or discover our holistic wellness offerings designed to nourish your body and soul.</p>
+      </div>
+      <div class="sc-menu-list">
+        <div class="sc-menu-item">
+          <div class="sc-menu-item-top">
+            <span class="sc-menu-item-name">Complimentary Skin Consultation</span>
+            <span class="badge badge-gold">Popular</span>
+            <span class="sc-menu-dots"></span>
+            <span class="sc-menu-price">Free</span>
+          </div>
+          <p class="sc-menu-item-desc">A one-on-one consultation with our licensed esthetician to assess your skin and build a personalized treatment plan.</p>
+          <p class="sc-menu-item-dur">30 min</p>
+        </div>
+        <div class="sc-menu-item">
+          <div class="sc-menu-item-top">
+            <span class="sc-menu-item-name">Lymphatic Drainage Massage</span>
+            <span class="sc-menu-dots"></span>
+            <span class="sc-menu-price">$145</span>
+          </div>
+          <p class="sc-menu-item-desc">A gentle, therapeutic massage that stimulates the lymphatic system to reduce puffiness and promote detoxification.</p>
+          <p class="sc-menu-item-dur">60 min</p>
+        </div>
+        <div class="sc-menu-item">
+          <div class="sc-menu-item-top">
+            <span class="sc-menu-item-name">Scalp Rejuvenation Treatment</span>
+            <span class="sc-menu-dots"></span>
+            <span class="sc-menu-price">$125</span>
+          </div>
+          <p class="sc-menu-item-desc">Nourishing scalp treatment using peptides and growth factors to stimulate circulation and hair health.</p>
+          <p class="sc-menu-item-dur">45 min</p>
+        </div>
+        <div class="sc-menu-item">
+          <div class="sc-menu-item-top">
+            <span class="sc-menu-item-name">Eye Rejuvenation Add-On</span>
+            <span class="sc-menu-dots"></span>
+            <span class="sc-menu-price">$55</span>
+          </div>
+          <p class="sc-menu-item-desc">Targeted treatment for the delicate eye area to reduce puffiness, dark circles, and fine lines. Add to any facial.</p>
+          <p class="sc-menu-item-dur">20 min</p>
+        </div>
+        <div class="sc-menu-item">
+          <div class="sc-menu-item-top">
+            <span class="sc-menu-item-name">Dermaplaning Add-On</span>
+            <span class="badge badge-gold">Popular</span>
+            <span class="sc-menu-dots"></span>
+            <span class="sc-menu-price">$45</span>
+          </div>
+          <p class="sc-menu-item-desc">Manual exfoliation that removes dead skin cells and vellus hair for ultra-smooth skin. Add to any facial.</p>
+          <p class="sc-menu-item-dur">20 min</p>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:3rem">
+        <button class="btn btn-primary" onclick="openBookingModal('Complimentary Skin Consultation')">Book a Free Consultation</button>
+      </div>
+    </section>
+
+    <!-- Booking CTA -->
+    <section class="booking-cta">
+      <div class="booking-cta-inner reveal">
+        <p class="cta-script">ready to glow?</p>
+        <h2 class="cta-title">Book Your Complimentary Consultation</h2>
+        <p class="cta-body">Take the first step toward your best skin. Our expert team will craft a personalized treatment plan just for you — completely free of charge.</p>
+        <div class="cta-btn"><button class="btn btn-lg btn-primary" onclick="openBookingModal('Complimentary Skin Consultation')">Book a Free Consultation</button></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ══ FOOTER ═════════════════════════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="footer-logo">Britney's</a>
+          <p class="footer-tagline">Luxury skincare, injectables, and wellness treatments in the heart of Ontario. Where beauty meets serenity.</p>
+          <p class="footer-loc">Ontario, Canada</p>
+        </div>
+        <div>
+          <h3 class="footer-heading">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="index.html" class="footer-link">Home</a></li>
+            <li><a href="services.html" class="footer-link">Services</a></li>
+            <li><a href="about.html" class="footer-link">About Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Contact</h3>
+          <ul class="footer-contact">
+            <li>info@britneymedspa.com</li>
+            <li>(905) 555-0123</li>
+            <li>Mon – Sat: 9:00 AM – 7:00 PM</li>
+            <li>Sun: 11:00 AM – 5:00 PM</li>
+          </ul>
+          <div class="footer-socials">
+            <a href="#" class="footer-social" aria-label="Follow us on Instagram">Instagram</a>
+            <a href="#" class="footer-social" aria-label="Follow us on Facebook">Facebook</a>
+            <a href="#" class="footer-social" aria-label="Follow us on TikTok">TikTok</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; 2026 Britney's MedSpa. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ══ BOOKING MODAL ══════════════════════════════════════════════════════ -->
+  <dialog class="booking-dialog" id="booking-dialog" aria-label="Book an appointment">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <div>
+          <p class="dialog-eyebrow">Book an Appointment</p>
+          <h2 class="dialog-title" id="dialog-title">Reserve Your Visit</h2>
+        </div>
+        <button class="dialog-close" onclick="closeBookingModal()" aria-label="Close booking dialog">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+        </button>
+      </div>
+      <div id="booking-form-wrap">
+        <form class="booking-form" id="booking-form" onsubmit="handleBookingSubmit(event)">
+          <div class="form-field">
+            <label class="form-label" for="b-name">Full Name</label>
+            <input class="form-input" id="b-name" type="text" placeholder="Your name" required />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="b-email">Email</label>
+            <input class="form-input" id="b-email" type="email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="b-service">Service</label>
+            <select class="form-select" id="b-service" required>
+              <option value="" disabled selected>Select a service</option>
+              <optgroup label="Facials">
+                <option>Signature HydraFacial — $175</option>
+                <option>Brightening Vitamin C Facial — $145</option>
+                <option>Anti-Aging Collagen Facial — $165</option>
+                <option>Acne Clarifying Facial — $135</option>
+                <option>LED Light Therapy Facial — $120</option>
+              </optgroup>
+              <optgroup label="Injectables">
+                <option>Botox – Forehead — $299</option>
+                <option>Botox – Crow's Feet — $249</option>
+                <option>Botox – Glabellar Lines (11s) — $249</option>
+                <option>Lip Filler — $549</option>
+                <option>Cheek Filler — $649</option>
+                <option>Jawline Filler — $699</option>
+                <option>Under-Eye Filler (Tear Trough) — $599</option>
+              </optgroup>
+              <optgroup label="Body Contouring">
+                <option>CoolSculpting – Abdomen — $799</option>
+                <option>CoolSculpting – Flanks (Love Handles) — $699</option>
+                <option>Body Sculpting Wrap — $225</option>
+                <option>Radio Frequency Skin Tightening — $350</option>
+              </optgroup>
+              <optgroup label="Skin Rejuvenation">
+                <option>Microneedling — $350</option>
+                <option>Microneedling with PRP — $550</option>
+                <option>Chemical Peel – Light — $120</option>
+                <option>Chemical Peel – Medium — $225</option>
+                <option>Laser Skin Resurfacing — $499</option>
+                <option>IPL Photofacial — $299</option>
+              </optgroup>
+              <optgroup label="Wellness &amp; Add-Ons">
+                <option>Complimentary Skin Consultation — Free</option>
+                <option>Lymphatic Drainage Massage — $145</option>
+                <option>Scalp Rejuvenation Treatment — $125</option>
+                <option>Eye Rejuvenation Add-On — $55</option>
+                <option>Dermaplaning Add-On — $45</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label class="form-label" for="b-date">Preferred Date</label>
+              <input class="form-input" id="b-date" type="date" required />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="b-time">Preferred Time</label>
+              <input class="form-input" id="b-time" type="time" required />
+            </div>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="b-notes">Notes (Optional)</label>
+            <textarea class="form-textarea" id="b-notes" rows="3" placeholder="Any special requests or concerns..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-lg btn-primary" style="width:100%;margin-top:.5rem">Request Appointment</button>
+        </form>
+      </div>
+      <div id="booking-success" class="booking-success" style="display:none">
+        <div class="success-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <p class="success-title">We've received your booking request!</p>
+        <p class="success-body">Our team will reach out within 24 hours to confirm your appointment.</p>
+        <div class="success-btn"><button class="btn btn-secondary" onclick="closeBookingModal()">Close</button></div>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    // ── Booking Modal ────────────────────────────────────────────────────────
+    const dialog = document.getElementById('booking-dialog');
+    const dialogTitle = document.getElementById('dialog-title');
+    const formWrap = document.getElementById('booking-form-wrap');
+    const successWrap = document.getElementById('booking-success');
+    const serviceSelect = document.getElementById('b-service');
+
+    function openBookingModal(preselect) {
+      formWrap.style.display = '';
+      successWrap.style.display = 'none';
+      dialogTitle.textContent = 'Reserve Your Visit';
+      document.getElementById('booking-form').reset();
+      if (preselect) {
+        const opts = serviceSelect.options;
+        for (let i = 0; i < opts.length; i++) {
+          if (opts[i].text.startsWith(preselect)) {
+            serviceSelect.selectedIndex = i;
+            break;
+          }
+        }
+      }
+      dialog.showModal();
+      setTimeout(() => document.getElementById('b-name').focus(), 50);
+    }
+
+    function closeBookingModal() { dialog.close(); }
+
+    function handleBookingSubmit(e) {
+      e.preventDefault();
+      formWrap.style.display = 'none';
+      successWrap.style.display = '';
+      dialogTitle.textContent = 'Thank You!';
+    }
+
+    dialog.addEventListener('cancel', (e) => { e.preventDefault(); closeBookingModal(); });
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) closeBookingModal(); });
+
+    // ── Mobile Nav ───────────────────────────────────────────────────────────
+    const hamburger = document.getElementById('hamburger');
+    const navMobile = document.getElementById('nav-mobile');
+
+    function closeMobileNav() {
+      hamburger.classList.remove('open');
+      navMobile.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+    }
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = navMobile.classList.toggle('open');
+      hamburger.classList.toggle('open', isOpen);
+      hamburger.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    navMobile.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMobileNav));
+
+    // ── Scroll Reveal ────────────────────────────────────────────────────────
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+  </script>
+</body>
+</html>

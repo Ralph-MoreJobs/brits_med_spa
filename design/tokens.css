@@ -1,0 +1,374 @@
+/**
+ * Brit's Med Spa — Design Tokens
+ *
+ * Tailwind v4 compatible (@theme inline) + raw CSS custom properties.
+ * Import this file in globals.css after @import "tailwindcss".
+ *
+ * Aesthetic: Luxury Organic Warmth — intimate, refined, earthy.
+ */
+
+/* ─────────────────────────────────────────────
+   RAW TOKENS  (always available as var(--*))
+   ───────────────────────────────────────────── */
+:root {
+
+  /* ── Color Primitives ─────────────────────── */
+  --primitive-parchment-50:  #FDFAF5;
+  --primitive-parchment-100: #F7F3EC;
+  --primitive-parchment-200: #EDE6DA;
+  --primitive-parchment-300: #E1D4C2;
+  --primitive-parchment-400: #CFBFAB;
+  --primitive-parchment-500: #B8A48E;
+  --primitive-parchment-600: #9C8872;
+  --primitive-parchment-700: #7A6A58;
+  --primitive-parchment-800: #574D40;
+  --primitive-parchment-900: #312C26;
+  --primitive-parchment-950: #1A1712;
+
+  --primitive-terracotta-50:  #FBF3EE;
+  --primitive-terracotta-100: #F5E0D3;
+  --primitive-terracotta-200: #E8BFA7;
+  --primitive-terracotta-300: #D9987A;
+  --primitive-terracotta-400: #C97655;
+  --primitive-terracotta-500: #B05A38;   /* primary accent */
+  --primitive-terracotta-600: #8E4629;
+  --primitive-terracotta-700: #6B341D;
+  --primitive-terracotta-800: #4A2312;
+  --primitive-terracotta-900: #2A140A;
+
+  --primitive-blush-50:  #FDF5F3;
+  --primitive-blush-100: #F7E5E0;
+  --primitive-blush-200: #ECC8BE;
+  --primitive-blush-300: #DEAB9E;
+  --primitive-blush-400: #CD8E81;
+  --primitive-blush-500: #B87267;
+  --primitive-blush-600: #9A5A50;
+  --primitive-blush-700: #7A443A;
+  --primitive-blush-800: #562F27;
+  --primitive-blush-900: #321B16;
+
+  --primitive-sage-50:  #F2F6F1;
+  --primitive-sage-100: #DDE8DB;
+  --primitive-sage-200: #BDD0B9;
+  --primitive-sage-300: #9CB797;
+  --primitive-sage-400: #7D9F77;
+  --primitive-sage-500: #5F855A;
+  --primitive-sage-600: #4A6B44;
+  --primitive-sage-700: #375030;
+  --primitive-sage-800: #243520;
+  --primitive-sage-900: #131C10;
+
+  --primitive-gold-50:  #FBF7EE;
+  --primitive-gold-100: #F3E8CE;
+  --primitive-gold-200: #E5CC9C;
+  --primitive-gold-300: #D4AF6E;
+  --primitive-gold-400: #C09145;   /* warm gold accent */
+  --primitive-gold-500: #A37430;
+  --primitive-gold-600: #815B21;
+  --primitive-gold-700: #5E4217;
+  --primitive-gold-800: #3D2A0E;
+  --primitive-gold-900: #1E1407;
+
+  /* ── Semantic Colors ──────────────────────── */
+  --color-bg-base:        var(--primitive-parchment-50);
+  --color-bg-subtle:      var(--primitive-parchment-100);
+  --color-bg-muted:       var(--primitive-parchment-200);
+  --color-bg-inverse:     var(--primitive-parchment-950);
+  --color-bg-overlay:     rgba(26, 23, 18, 0.60);
+
+  --color-surface-1:      #FFFFFF;
+  --color-surface-2:      var(--primitive-parchment-100);
+  --color-surface-3:      var(--primitive-parchment-200);
+  --color-surface-dark:   var(--primitive-parchment-900);
+
+  --color-text-primary:   var(--primitive-parchment-950);
+  --color-text-secondary: var(--primitive-parchment-700);
+  --color-text-tertiary:  var(--primitive-parchment-500);
+  --color-text-disabled:  var(--primitive-parchment-400);
+  --color-text-inverse:   var(--primitive-parchment-50);
+  --color-text-accent:    var(--primitive-terracotta-500);
+  --color-text-on-accent: #FFFFFF;
+
+  --color-accent-default: var(--primitive-terracotta-500);
+  --color-accent-hover:   var(--primitive-terracotta-600);
+  --color-accent-active:  var(--primitive-terracotta-700);
+  --color-accent-subtle:  var(--primitive-terracotta-100);
+  --color-accent-muted:   var(--primitive-terracotta-200);
+
+  --color-blush-default:  var(--primitive-blush-300);
+  --color-blush-subtle:   var(--primitive-blush-100);
+
+  --color-gold-default:   var(--primitive-gold-400);
+  --color-gold-subtle:    var(--primitive-gold-100);
+
+  --color-sage-default:   var(--primitive-sage-500);
+  --color-sage-subtle:    var(--primitive-sage-100);
+
+  --color-border-base:    var(--primitive-parchment-300);
+  --color-border-subtle:  var(--primitive-parchment-200);
+  --color-border-strong:  var(--primitive-parchment-500);
+  --color-border-accent:  var(--primitive-terracotta-400);
+
+  --color-error:          #C04040;
+  --color-error-subtle:   #FBE8E8;
+  --color-success:        var(--primitive-sage-600);
+  --color-success-subtle: var(--primitive-sage-100);
+
+  /* ── Typography ───────────────────────────── */
+  /* Google Fonts loaded in layout.tsx:
+     - Cormorant Garamond: 300, 400, 500, 600 (display serif)
+     - Lato: 300, 400, 700 (body sans)
+     - Great Vibes: 400 (script accent)                          */
+
+  --font-display:  'Cormorant Garamond', 'Georgia', serif;
+  --font-body:     'Lato', 'Helvetica Neue', sans-serif;
+  --font-script:   'Great Vibes', cursive;
+  --font-mono:     'JetBrains Mono', 'Fira Code', monospace;
+
+  --font-size-2xs:  0.625rem;   /*  10px */
+  --font-size-xs:   0.75rem;    /*  12px */
+  --font-size-sm:   0.875rem;   /*  14px */
+  --font-size-base: 1rem;       /*  16px */
+  --font-size-md:   1.125rem;   /*  18px */
+  --font-size-lg:   1.25rem;    /*  20px */
+  --font-size-xl:   1.5rem;     /*  24px */
+  --font-size-2xl:  1.875rem;   /*  30px */
+  --font-size-3xl:  2.25rem;    /*  36px */
+  --font-size-4xl:  3rem;       /*  48px */
+  --font-size-5xl:  3.75rem;    /*  60px */
+  --font-size-6xl:  4.5rem;     /*  72px */
+  --font-size-7xl:  6rem;       /*  96px */
+
+  --font-weight-light:    300;
+  --font-weight-regular:  400;
+  --font-weight-medium:   500;
+  --font-weight-semibold: 600;
+  --font-weight-bold:     700;
+
+  --line-height-none:    1;
+  --line-height-tight:   1.2;
+  --line-height-snug:    1.35;
+  --line-height-normal:  1.5;
+  --line-height-relaxed: 1.65;
+  --line-height-loose:   1.8;
+
+  --letter-spacing-tight:   -0.04em;
+  --letter-spacing-snug:    -0.02em;
+  --letter-spacing-normal:   0em;
+  --letter-spacing-wide:     0.06em;
+  --letter-spacing-wider:    0.1em;
+  --letter-spacing-widest:   0.2em;
+
+  /* ── Spacing Scale ────────────────────────── */
+  --space-0:   0;
+  --space-px:  1px;
+  --space-0_5: 0.125rem;  /*  2px */
+  --space-1:   0.25rem;   /*  4px */
+  --space-1_5: 0.375rem;  /*  6px */
+  --space-2:   0.5rem;    /*  8px */
+  --space-3:   0.75rem;   /* 12px */
+  --space-4:   1rem;      /* 16px */
+  --space-5:   1.25rem;   /* 20px */
+  --space-6:   1.5rem;    /* 24px */
+  --space-7:   1.75rem;   /* 28px */
+  --space-8:   2rem;      /* 32px */
+  --space-10:  2.5rem;    /* 40px */
+  --space-12:  3rem;      /* 48px */
+  --space-14:  3.5rem;    /* 56px */
+  --space-16:  4rem;      /* 64px */
+  --space-20:  5rem;      /* 80px */
+  --space-24:  6rem;      /* 96px */
+  --space-28:  7rem;      /* 112px */
+  --space-32:  8rem;      /* 128px */
+  --space-40:  10rem;     /* 160px */
+  --space-48:  12rem;     /* 192px */
+  --space-56:  14rem;     /* 224px */
+  --space-64:  16rem;     /* 256px */
+
+  /* ── Border Radius ────────────────────────── */
+  --radius-none:  0;
+  --radius-xs:    0.125rem;  /*  2px */
+  --radius-sm:    0.25rem;   /*  4px */
+  --radius-md:    0.5rem;    /*  8px */
+  --radius-lg:    0.75rem;   /* 12px */
+  --radius-xl:    1rem;      /* 16px */
+  --radius-2xl:   1.5rem;    /* 24px */
+  --radius-3xl:   2rem;      /* 32px */
+  --radius-pill:  9999px;
+  --radius-arch:  50% 50% 0 0 / 60% 60% 0 0;   /* top arch */
+  --radius-circle: 50%;
+
+  /* ── Shadows ──────────────────────────────── */
+  --shadow-xs:   0 1px 2px 0 rgba(44, 33, 24, 0.06);
+  --shadow-sm:   0 2px 4px 0 rgba(44, 33, 24, 0.08);
+  --shadow-md:   0 4px 12px 0 rgba(44, 33, 24, 0.10);
+  --shadow-lg:   0 8px 24px 0 rgba(44, 33, 24, 0.12);
+  --shadow-xl:   0 16px 40px 0 rgba(44, 33, 24, 0.15);
+  --shadow-2xl:  0 24px 64px 0 rgba(44, 33, 24, 0.18);
+  --shadow-inner: inset 0 2px 6px 0 rgba(44, 33, 24, 0.08);
+  --shadow-glow-accent: 0 0 32px 0 rgba(176, 90, 56, 0.20);
+
+  /* ── Z-index ──────────────────────────────── */
+  --z-below:    -1;
+  --z-base:      0;
+  --z-raised:    10;
+  --z-overlay:   100;
+  --z-dropdown:  200;
+  --z-sticky:    300;
+  --z-modal:     400;
+  --z-popover:   500;
+  --z-toast:     600;
+
+  /* ── Animation ────────────────────────────── */
+  --ease-default:    cubic-bezier(0.25, 0.1, 0.25, 1.0);
+  --ease-in:         cubic-bezier(0.4, 0, 1, 1);
+  --ease-out:        cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out:     cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring:     cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-luxury:     cubic-bezier(0.16, 1, 0.3, 1);
+
+  --duration-instant:  50ms;
+  --duration-fast:     100ms;
+  --duration-normal:   200ms;
+  --duration-slow:     350ms;
+  --duration-slower:   500ms;
+  --duration-slowest:  800ms;
+  --duration-stately: 1200ms;
+
+  /* ── Layout ───────────────────────────────── */
+  --container-xs:   480px;
+  --container-sm:   640px;
+  --container-md:   768px;
+  --container-lg:   1024px;
+  --container-xl:   1280px;
+  --container-2xl:  1440px;
+  --container-prose: 68ch;
+
+  --header-height-mobile:  64px;
+  --header-height-desktop: 80px;
+}
+
+
+/* ─────────────────────────────────────────────
+   TAILWIND v4 THEME EXTENSIONS
+   Maps tokens into Tailwind utility classes.
+   ───────────────────────────────────────────── */
+@theme inline {
+
+  /* Colors */
+  --color-parchment-50:   var(--primitive-parchment-50);
+  --color-parchment-100:  var(--primitive-parchment-100);
+  --color-parchment-200:  var(--primitive-parchment-200);
+  --color-parchment-300:  var(--primitive-parchment-300);
+  --color-parchment-400:  var(--primitive-parchment-400);
+  --color-parchment-500:  var(--primitive-parchment-500);
+  --color-parchment-600:  var(--primitive-parchment-600);
+  --color-parchment-700:  var(--primitive-parchment-700);
+  --color-parchment-800:  var(--primitive-parchment-800);
+  --color-parchment-900:  var(--primitive-parchment-900);
+  --color-parchment-950:  var(--primitive-parchment-950);
+
+  --color-terracotta-50:  var(--primitive-terracotta-50);
+  --color-terracotta-100: var(--primitive-terracotta-100);
+  --color-terracotta-200: var(--primitive-terracotta-200);
+  --color-terracotta-300: var(--primitive-terracotta-300);
+  --color-terracotta-400: var(--primitive-terracotta-400);
+  --color-terracotta-500: var(--primitive-terracotta-500);
+  --color-terracotta-600: var(--primitive-terracotta-600);
+  --color-terracotta-700: var(--primitive-terracotta-700);
+
+  --color-blush-100:      var(--primitive-blush-100);
+  --color-blush-200:      var(--primitive-blush-200);
+  --color-blush-300:      var(--primitive-blush-300);
+  --color-blush-400:      var(--primitive-blush-400);
+  --color-blush-500:      var(--primitive-blush-500);
+
+  --color-sage-100:       var(--primitive-sage-100);
+  --color-sage-200:       var(--primitive-sage-200);
+  --color-sage-300:       var(--primitive-sage-300);
+  --color-sage-500:       var(--primitive-sage-500);
+  --color-sage-600:       var(--primitive-sage-600);
+
+  --color-gold-100:       var(--primitive-gold-100);
+  --color-gold-300:       var(--primitive-gold-300);
+  --color-gold-400:       var(--primitive-gold-400);
+  --color-gold-500:       var(--primitive-gold-500);
+
+  --color-surface-1:      var(--color-surface-1);
+  --color-surface-2:      var(--color-surface-2);
+  --color-surface-3:      var(--color-surface-3);
+  --color-surface-dark:   var(--color-surface-dark);
+
+  /* Fonts */
+  --font-display:         var(--font-display);
+  --font-body:            var(--font-body);
+  --font-script:          var(--font-script);
+
+  /* Shadows */
+  --shadow-xs:            var(--shadow-xs);
+  --shadow-sm:            var(--shadow-sm);
+  --shadow-md:            var(--shadow-md);
+  --shadow-lg:            var(--shadow-lg);
+  --shadow-xl:            var(--shadow-xl);
+  --shadow-2xl:           var(--shadow-2xl);
+
+  /* Spacing extras */
+  --spacing-px:           1px;
+
+  /* Border radius */
+  --radius-pill:          var(--radius-pill);
+  --radius-arch:          var(--radius-arch);
+}
+
+
+/* ─────────────────────────────────────────────
+   UTILITY CLASSES
+   Common patterns as semantic utility classes.
+   ───────────────────────────────────────────── */
+
+/* Typography */
+.type-display-xl  { font-family: var(--font-display); font-size: var(--font-size-7xl); font-weight: var(--font-weight-light); line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-snug); }
+.type-display-lg  { font-family: var(--font-display); font-size: var(--font-size-6xl); font-weight: var(--font-weight-light); line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-snug); }
+.type-display-md  { font-family: var(--font-display); font-size: var(--font-size-5xl); font-weight: var(--font-weight-light); line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-snug); }
+.type-display-sm  { font-family: var(--font-display); font-size: var(--font-size-4xl); font-weight: var(--font-weight-light); line-height: var(--line-height-snug); }
+.type-heading-xl  { font-family: var(--font-display); font-size: var(--font-size-3xl); font-weight: var(--font-weight-medium); line-height: var(--line-height-snug); }
+.type-heading-lg  { font-family: var(--font-display); font-size: var(--font-size-2xl); font-weight: var(--font-weight-medium); line-height: var(--line-height-snug); }
+.type-heading-md  { font-family: var(--font-display); font-size: var(--font-size-xl);  font-weight: var(--font-weight-medium); line-height: var(--line-height-snug); }
+.type-heading-sm  { font-family: var(--font-display); font-size: var(--font-size-lg);  font-weight: var(--font-weight-semibold); line-height: var(--line-height-normal); }
+.type-script-xl   { font-family: var(--font-script);  font-size: var(--font-size-6xl); font-weight: var(--font-weight-regular); }
+.type-script-lg   { font-family: var(--font-script);  font-size: var(--font-size-4xl); font-weight: var(--font-weight-regular); }
+.type-script-md   { font-family: var(--font-script);  font-size: var(--font-size-2xl); font-weight: var(--font-weight-regular); }
+.type-label       { font-family: var(--font-body);    font-size: var(--font-size-xs);  font-weight: var(--font-weight-bold); letter-spacing: var(--letter-spacing-widest); text-transform: uppercase; }
+.type-body-lg     { font-family: var(--font-body);    font-size: var(--font-size-md);  font-weight: var(--font-weight-light); line-height: var(--line-height-relaxed); }
+.type-body        { font-family: var(--font-body);    font-size: var(--font-size-base); font-weight: var(--font-weight-regular); line-height: var(--line-height-relaxed); }
+.type-body-sm     { font-family: var(--font-body);    font-size: var(--font-size-sm);  font-weight: var(--font-weight-regular); line-height: var(--line-height-normal); }
+.type-caption     { font-family: var(--font-body);    font-size: var(--font-size-xs);  font-weight: var(--font-weight-regular); line-height: var(--line-height-normal); color: var(--color-text-secondary); }
+
+/* Arch image mask */
+.img-arch {
+  clip-path: polygon(0 20%, 50% 0%, 100% 20%, 100% 100%, 0 100%);
+  border-radius: var(--radius-xl) var(--radius-xl) var(--radius-xl) var(--radius-xl);
+}
+.img-arch-top {
+  border-radius: 50% 50% var(--radius-xl) var(--radius-xl) / 30% 30% var(--radius-xl) var(--radius-xl);
+}
+.img-circle {
+  border-radius: var(--radius-circle);
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+/* Divider with ornament */
+.divider-ornament {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  color: var(--color-text-tertiary);
+}
+.divider-ornament::before,
+.divider-ornament::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--color-border-subtle);
+}

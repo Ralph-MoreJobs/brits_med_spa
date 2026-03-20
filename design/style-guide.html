@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brit's Med Spa — Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Great+Vibes&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+<style>
+/* ── Reset & Base ───────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; }
+
+/* ── Token Definitions (mirrored from tokens.css) ── */
+:root {
+  --primitive-parchment-50:  #FDFAF5;
+  --primitive-parchment-100: #F7F3EC;
+  --primitive-parchment-200: #EDE6DA;
+  --primitive-parchment-300: #E1D4C2;
+  --primitive-parchment-400: #CFBFAB;
+  --primitive-parchment-500: #B8A48E;
+  --primitive-parchment-600: #9C8872;
+  --primitive-parchment-700: #7A6A58;
+  --primitive-parchment-800: #574D40;
+  --primitive-parchment-900: #312C26;
+  --primitive-parchment-950: #1A1712;
+
+  --primitive-terracotta-50:  #FBF3EE;
+  --primitive-terracotta-100: #F5E0D3;
+  --primitive-terracotta-200: #E8BFA7;
+  --primitive-terracotta-300: #D9987A;
+  --primitive-terracotta-400: #C97655;
+  --primitive-terracotta-500: #B05A38;
+  --primitive-terracotta-600: #8E4629;
+  --primitive-terracotta-700: #6B341D;
+
+  --primitive-blush-100: #F7E5E0;
+  --primitive-blush-200: #ECC8BE;
+  --primitive-blush-300: #DEAB9E;
+  --primitive-blush-400: #CD8E81;
+
+  --primitive-sage-100: #DDE8DB;
+  --primitive-sage-500: #5F855A;
+  --primitive-sage-600: #4A6B44;
+
+  --primitive-gold-100: #F3E8CE;
+  --primitive-gold-400: #C09145;
+
+  --color-bg-base:        var(--primitive-parchment-50);
+  --color-bg-subtle:      var(--primitive-parchment-100);
+  --color-bg-muted:       var(--primitive-parchment-200);
+  --color-bg-inverse:     var(--primitive-parchment-950);
+  --color-surface-1:      #FFFFFF;
+  --color-surface-dark:   var(--primitive-parchment-900);
+
+  --color-text-primary:   var(--primitive-parchment-950);
+  --color-text-secondary: var(--primitive-parchment-700);
+  --color-text-tertiary:  var(--primitive-parchment-500);
+  --color-text-accent:    var(--primitive-terracotta-500);
+  --color-text-inverse:   var(--primitive-parchment-50);
+
+  --color-accent-default: var(--primitive-terracotta-500);
+  --color-accent-hover:   var(--primitive-terracotta-600);
+  --color-accent-subtle:  var(--primitive-terracotta-100);
+
+  --color-border-base:    var(--primitive-parchment-300);
+  --color-border-subtle:  var(--primitive-parchment-200);
+
+  --font-display:  'Cormorant Garamond', Georgia, serif;
+  --font-body:     'Lato', 'Helvetica Neue', sans-serif;
+  --font-script:   'Great Vibes', cursive;
+
+  --shadow-sm:   0 2px 4px 0 rgba(44, 33, 24, 0.08);
+  --shadow-md:   0 4px 12px 0 rgba(44, 33, 24, 0.10);
+  --shadow-lg:   0 8px 24px 0 rgba(44, 33, 24, 0.12);
+  --shadow-xl:   0 16px 40px 0 rgba(44, 33, 24, 0.15);
+
+  --radius-sm:    0.25rem;
+  --radius-md:    0.5rem;
+  --radius-lg:    0.75rem;
+  --radius-xl:    1rem;
+  --radius-2xl:   1.5rem;
+  --radius-pill:  9999px;
+
+  --ease-luxury:     cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring:     cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ── Page Layout ────────────────────────────── */
+body {
+  background: var(--color-bg-base);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem 6rem;
+}
+
+/* ── Navigation Sidebar ─────────────────────── */
+.sg-nav {
+  position: fixed;
+  top: 0; left: 0;
+  width: 220px;
+  height: 100vh;
+  background: var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+  padding: 2rem 1.5rem;
+  overflow-y: auto;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.sg-nav-logo {
+  font-family: var(--font-script);
+  font-size: 2rem;
+  color: var(--primitive-terracotta-300);
+  margin-bottom: 1.5rem;
+  display: block;
+}
+.sg-nav-label {
+  font-family: var(--font-body);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--primitive-parchment-600);
+  margin: 1rem 0 0.5rem;
+}
+.sg-nav a {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  color: var(--primitive-parchment-400);
+  text-decoration: none;
+  padding: 0.3rem 0.5rem;
+  border-radius: 4px;
+  transition: color 150ms, background 150ms;
+}
+.sg-nav a:hover {
+  color: var(--primitive-parchment-100);
+  background: rgba(255,255,255,0.06);
+}
+
+.main-content {
+  margin-left: 220px;
+  padding: 3rem 3rem 6rem;
+}
+
+/* ── Section Styles ─────────────────────────── */
+.sg-section {
+  margin-bottom: 5rem;
+}
+.sg-section-title {
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+  margin-bottom: 0.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+.sg-section-desc {
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 2.5rem;
+  max-width: 60ch;
+  line-height: 1.65;
+}
+.sg-subsection {
+  margin-bottom: 3rem;
+}
+.sg-subsection-title {
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+  margin-bottom: 1.25rem;
+}
+
+/* ── Page Header ────────────────────────────── */
+.sg-page-header {
+  background: var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+  padding: 5rem 3rem 4rem;
+  margin-bottom: 0;
+  position: relative;
+  overflow: hidden;
+}
+.sg-page-header::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(176,90,56,0.25) 0%, transparent 70%);
+  pointer-events: none;
+}
+.sg-page-header-eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--primitive-terracotta-300);
+  margin-bottom: 1rem;
+}
+.sg-page-header h1 {
+  font-family: var(--font-display);
+  font-size: 4rem;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 0.25rem;
+}
+.sg-page-header h1 em {
+  font-style: italic;
+  color: var(--primitive-terracotta-300);
+}
+.sg-page-header-sub {
+  font-family: var(--font-script);
+  font-size: 2.5rem;
+  color: var(--primitive-parchment-500);
+  margin-bottom: 1.5rem;
+}
+.sg-page-header p {
+  font-size: 0.9375rem;
+  color: var(--primitive-parchment-500);
+  max-width: 50ch;
+  line-height: 1.65;
+}
+.sg-meta-pills {
+  display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 2rem;
+}
+.sg-meta-pill {
+  font-size: 0.6875rem; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--primitive-parchment-700);
+  border-radius: var(--radius-pill);
+  color: var(--primitive-parchment-500);
+}
+
+/* ── Color Swatches ─────────────────────────── */
+.swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+.swatch-group { display: flex; flex-direction: column; gap: 0.5rem; }
+.swatch-group-title {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+  margin-bottom: 0.5rem;
+}
+.swatch-row {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 2rem;
+}
+.swatch {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.swatch-color {
+  height: 52px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(0,0,0,0.06);
+  transition: transform 120ms var(--ease-spring);
+  cursor: default;
+}
+.swatch-color:hover { transform: scaleY(1.15); transform-origin: bottom; }
+.swatch-name {
+  font-size: 0.6875rem;
+  color: var(--color-text-tertiary);
+  font-family: var(--font-body);
+  text-align: center;
+}
+.swatch-hex {
+  font-size: 0.625rem;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+/* ── Typography ─────────────────────────────── */
+.type-specimen {
+  padding: 2rem;
+  background: var(--color-surface-1);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-xl);
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow-sm);
+}
+.type-meta {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+  margin-bottom: 0.75rem;
+  font-family: var(--font-body);
+}
+.type-sample-display-xl { font-family: var(--font-display); font-size: 6rem; font-weight: 300; line-height: 1.1; letter-spacing: -0.04em; color: var(--color-text-primary); }
+.type-sample-display-lg { font-family: var(--font-display); font-size: 4.5rem; font-weight: 300; line-height: 1.1; letter-spacing: -0.03em; }
+.type-sample-display-md { font-family: var(--font-display); font-size: 3.75rem; font-weight: 300; line-height: 1.15; letter-spacing: -0.02em; }
+.type-sample-display-sm { font-family: var(--font-display); font-size: 3rem; font-weight: 400; line-height: 1.2; }
+.type-sample-h1 { font-family: var(--font-display); font-size: 2.25rem; font-weight: 500; line-height: 1.25; }
+.type-sample-h2 { font-family: var(--font-display); font-size: 1.875rem; font-weight: 500; line-height: 1.3; }
+.type-sample-h3 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 500; line-height: 1.35; }
+.type-sample-h4 { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; line-height: 1.4; }
+.type-sample-script-xl { font-family: var(--font-script); font-size: 4.5rem; color: var(--color-text-accent); }
+.type-sample-script-lg { font-family: var(--font-script); font-size: 3rem; color: var(--color-text-accent); }
+.type-sample-script-md { font-family: var(--font-script); font-size: 2rem; color: var(--color-text-accent); }
+.type-sample-label { font-family: var(--font-body); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-text-secondary); }
+.type-sample-body-lg { font-family: var(--font-body); font-size: 1.125rem; font-weight: 300; line-height: 1.65; }
+.type-sample-body { font-family: var(--font-body); font-size: 1rem; font-weight: 400; line-height: 1.65; }
+.type-sample-body-sm { font-family: var(--font-body); font-size: 0.875rem; line-height: 1.55; color: var(--color-text-secondary); }
+.type-sample-caption { font-family: var(--font-body); font-size: 0.75rem; color: var(--color-text-tertiary); }
+
+/* ── Buttons ────────────────────────────────── */
+.btn-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-bottom: 2rem; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: none;
+  border-radius: 0;
+  transition: all 200ms var(--ease-luxury);
+  text-decoration: none;
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+}
+.btn::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: rgba(255,255,255,0.08);
+  opacity: 0;
+  transition: opacity 200ms;
+}
+.btn:hover::after { opacity: 1; }
+
+/* Primary */
+.btn-primary {
+  background: var(--color-accent-default);
+  color: #fff;
+  padding: 0.875rem 2.5rem;
+}
+.btn-primary:hover { background: var(--color-accent-hover); }
+
+/* Secondary (outline) */
+.btn-secondary {
+  background: transparent;
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border-base);
+  padding: 0.875rem 2.5rem;
+}
+.btn-secondary:hover {
+  background: var(--color-bg-muted);
+  border-color: var(--color-border-strong);
+}
+
+/* Ghost on dark */
+.btn-ghost {
+  background: transparent;
+  color: var(--primitive-parchment-100);
+  border: 1px solid rgba(255,255,255,0.3);
+  padding: 0.875rem 2.5rem;
+}
+.btn-ghost:hover { border-color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.06); }
+
+/* Accent outline */
+.btn-accent-outline {
+  background: transparent;
+  color: var(--color-accent-default);
+  border: 1px solid var(--color-accent-default);
+  padding: 0.875rem 2.5rem;
+}
+.btn-accent-outline:hover {
+  background: var(--color-accent-subtle);
+}
+
+/* Pill */
+.btn-pill { border-radius: var(--radius-pill); padding: 0.75rem 2rem; }
+.btn-pill.btn-primary { background: var(--color-accent-default); color: #fff; }
+
+/* Sizes */
+.btn-sm { padding: 0.5rem 1.5rem; font-size: 0.625rem; }
+.btn-lg { padding: 1.125rem 3rem; font-size: 0.75rem; }
+
+/* Icon Button */
+.btn-icon {
+  width: 44px; height: 44px;
+  padding: 0;
+  border-radius: var(--radius-circle);
+  border: 1px solid var(--color-border-base);
+  background: var(--color-surface-1);
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  font-size: 1.125rem;
+  transition: all 200ms var(--ease-luxury);
+}
+.btn-icon:hover { background: var(--color-bg-muted); box-shadow: var(--shadow-md); }
+
+.dark-bg {
+  background: var(--primitive-parchment-900);
+  padding: 2rem;
+  border-radius: var(--radius-xl);
+  display: flex; flex-wrap: wrap; gap: 1rem; align-items: center;
+}
+
+/* ── Cards ──────────────────────────────────── */
+.cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+
+/* Service Card */
+.card-service {
+  background: var(--color-surface-1);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform 300ms var(--ease-luxury), box-shadow 300ms var(--ease-luxury);
+  cursor: pointer;
+}
+.card-service:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+.card-service-img {
+  width: 100%; aspect-ratio: 3/2;
+  background: var(--color-bg-muted);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3rem;
+  position: relative;
+  overflow: hidden;
+}
+.card-service-img::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, transparent 50%, rgba(26,23,18,0.4));
+}
+.card-service-body { padding: 1.5rem; }
+.card-service-eyebrow { font-size: 0.625rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-text-accent); margin-bottom: 0.5rem; font-family: var(--font-body); }
+.card-service-title { font-family: var(--font-display); font-size: 1.375rem; font-weight: 500; margin-bottom: 0.5rem; line-height: 1.3; }
+.card-service-desc { font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 1rem; }
+.card-service-footer { display: flex; justify-content: space-between; align-items: center; }
+.card-service-price { font-family: var(--font-display); font-size: 1.125rem; font-weight: 500; color: var(--color-text-accent); }
+.card-service-link { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-text-secondary); text-decoration: none; font-family: var(--font-body); transition: color 200ms; }
+.card-service-link:hover { color: var(--color-text-accent); }
+
+/* Testimonial Card */
+.card-testimonial {
+  background: var(--color-surface-2);
+  border-radius: var(--radius-xl);
+  padding: 2rem;
+  border: 1px solid var(--color-border-subtle);
+  position: relative;
+}
+.card-testimonial-quote {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 300;
+  color: var(--primitive-terracotta-200);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+.card-testimonial-text {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--color-text-primary);
+  margin-bottom: 1.5rem;
+}
+.card-testimonial-author { display: flex; align-items: center; gap: 0.75rem; }
+.card-testimonial-avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--color-bg-muted);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+.card-testimonial-name { font-size: 0.875rem; font-weight: 700; font-family: var(--font-body); }
+.card-testimonial-role { font-size: 0.75rem; color: var(--color-text-tertiary); font-family: var(--font-body); }
+
+/* Team Card */
+.card-team {
+  background: var(--color-surface-1);
+  border-radius: var(--radius-xl);
+  padding: 1.5rem;
+  text-align: center;
+  border: 1px solid var(--color-border-subtle);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 300ms;
+}
+.card-team:hover { box-shadow: var(--shadow-lg); }
+.card-team-avatar {
+  width: 96px; height: 96px;
+  border-radius: 50% 50% 40% 40%;
+  background: var(--color-bg-muted);
+  margin: 0 auto 1rem;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem;
+  font-family: var(--font-script);
+  color: var(--color-text-accent);
+  border: 3px solid var(--color-border-subtle);
+}
+.card-team-name { font-family: var(--font-display); font-size: 1.25rem; font-weight: 500; margin-bottom: 0.25rem; }
+.card-team-role { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-text-accent); font-family: var(--font-body); margin-bottom: 0.75rem; }
+.card-team-bio { font-size: 0.875rem; color: var(--color-text-secondary); line-height: 1.6; }
+
+/* ── Form Elements ──────────────────────────── */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; max-width: 640px; }
+.form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+.form-group.full { grid-column: span 2; }
+.form-label {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  font-family: var(--font-body);
+}
+.form-input, .form-select, .form-textarea {
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  padding: 0.8125rem 1rem;
+  background: var(--color-surface-1);
+  border: 1px solid var(--color-border-base);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+  outline: none;
+  transition: border-color 200ms, box-shadow 200ms;
+  width: 100%;
+  appearance: none;
+}
+.form-input::placeholder { color: var(--color-text-tertiary); }
+.form-input:focus {
+  border-color: var(--color-accent-default);
+  box-shadow: 0 0 0 3px var(--color-accent-subtle);
+}
+.form-input.error { border-color: #C04040; }
+.form-input.error:focus { box-shadow: 0 0 0 3px rgba(192,64,64,0.12); }
+.form-textarea { min-height: 120px; resize: vertical; }
+.form-hint { font-size: 0.75rem; color: var(--color-text-tertiary); font-family: var(--font-body); }
+.form-error-msg { font-size: 0.75rem; color: #C04040; font-family: var(--font-body); }
+
+/* ── Badges ─────────────────────────────────── */
+.badge-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+.badge {
+  display: inline-flex; align-items: center; gap: 0.375rem;
+  font-family: var(--font-body);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.3125rem 0.75rem;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+.badge-default { background: var(--color-bg-muted); color: var(--color-text-secondary); }
+.badge-accent { background: var(--color-accent-subtle); color: var(--color-text-accent); }
+.badge-blush { background: var(--primitive-blush-100); color: var(--primitive-blush-400); }
+.badge-sage { background: var(--primitive-sage-100); color: var(--primitive-sage-600); }
+.badge-gold { background: var(--primitive-gold-100); color: var(--primitive-gold-500); }
+.badge-dark { background: var(--primitive-parchment-900); color: var(--primitive-parchment-400); }
+.badge-dot::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+/* ── Navigation ─────────────────────────────── */
+.nav-example {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2rem;
+  height: 80px;
+  background: var(--primitive-parchment-950);
+  border-radius: var(--radius-xl);
+  margin-bottom: 1rem;
+}
+.nav-brand { font-family: var(--font-script); font-size: 2rem; color: var(--primitive-parchment-100); }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a { font-family: var(--font-body); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--primitive-parchment-400); text-decoration: none; transition: color 200ms; }
+.nav-links a:hover { color: var(--primitive-parchment-100); }
+.nav-links a.active { color: var(--primitive-terracotta-300); }
+.nav-cta { padding: 0.625rem 1.5rem; border: 1px solid var(--primitive-terracotta-500); color: var(--primitive-terracotta-300); font-family: var(--font-body); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; background: transparent; cursor: pointer; transition: all 200ms; }
+.nav-cta:hover { background: var(--primitive-terracotta-500); color: #fff; }
+
+/* ── Dividers ───────────────────────────────── */
+.divider { height: 1px; background: var(--color-border-subtle); margin: 2rem 0; }
+.divider-ornament {
+  display: flex; align-items: center; gap: 1rem;
+  color: var(--color-text-tertiary);
+  margin: 2.5rem 0;
+}
+.divider-ornament::before, .divider-ornament::after {
+  content: ''; flex: 1; height: 1px;
+  background: var(--color-border-subtle);
+}
+.divider-ornament-text { font-family: var(--font-script); font-size: 1.5rem; }
+
+/* ── Tag / Pill Input ───────────────────────── */
+.tag {
+  display: inline-flex; align-items: center; gap: 0.25rem;
+  font-family: var(--font-body); font-size: 0.75rem;
+  padding: 0.25rem 0.625rem;
+  border: 1px solid var(--color-border-base);
+  border-radius: var(--radius-pill);
+  color: var(--color-text-secondary);
+  background: var(--color-surface-1);
+}
+
+/* ── Shadows ────────────────────────────────── */
+.shadow-examples { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+.shadow-box {
+  width: 120px; height: 80px;
+  background: var(--color-surface-1);
+  border-radius: var(--radius-xl);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 0.5rem;
+}
+.shadow-label { font-size: 0.625rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-text-tertiary); font-family: var(--font-body); }
+
+/* ── Radius ─────────────────────────────────── */
+.radius-examples { display: flex; gap: 1rem; flex-wrap: wrap; align-items: flex-end; }
+.radius-box {
+  width: 80px; height: 80px;
+  background: var(--color-bg-muted);
+  border: 1px solid var(--color-border-base);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 0.25rem;
+}
+.radius-label { font-size: 0.5625rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-tertiary); font-family: var(--font-body); text-align: center; }
+
+/* ── Tabs ───────────────────────────────────── */
+.tabs { border-bottom: 1px solid var(--color-border-subtle); display: flex; gap: 0; margin-bottom: 2rem; }
+.tab-btn {
+  font-family: var(--font-body);
+  font-size: 0.6875rem; font-weight: 700;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  padding: 0.875rem 1.5rem;
+  border: none; border-bottom: 2px solid transparent;
+  background: none; color: var(--color-text-tertiary);
+  cursor: pointer; margin-bottom: -1px;
+  transition: all 200ms;
+}
+.tab-btn.active { color: var(--color-text-accent); border-bottom-color: var(--color-accent-default); }
+.tab-btn:hover:not(.active) { color: var(--color-text-primary); }
+
+/* ── Breadcrumb ─────────────────────────────── */
+.breadcrumb { display: flex; align-items: center; gap: 0.5rem; }
+.breadcrumb a { font-size: 0.8125rem; color: var(--color-text-tertiary); text-decoration: none; font-family: var(--font-body); transition: color 200ms; }
+.breadcrumb a:hover { color: var(--color-text-accent); }
+.breadcrumb-sep { color: var(--color-text-tertiary); font-size: 0.75rem; }
+.breadcrumb-current { font-size: 0.8125rem; color: var(--color-text-secondary); font-family: var(--font-body); }
+
+/* ── Alert / Toast ──────────────────────────── */
+.alert {
+  display: flex; align-items: flex-start; gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid transparent;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  margin-bottom: 0.75rem;
+}
+.alert-icon { font-size: 1rem; flex-shrink: 0; margin-top: 0.1em; }
+.alert-info { background: var(--primitive-blush-100); border-color: var(--primitive-blush-200); color: var(--primitive-blush-400); }
+.alert-success { background: var(--primitive-sage-100); border-color: var(--primitive-sage-200); color: var(--primitive-sage-600); }
+.alert-warning { background: var(--primitive-gold-100); border-color: var(--primitive-gold-300); color: var(--primitive-gold-500); }
+.alert-error { background: #FBE8E8; border-color: #F0C5C5; color: #C04040; }
+
+/* ── Loading ────────────────────────────────── */
+.spinner {
+  width: 24px; height: 24px;
+  border: 2px solid var(--color-border-base);
+  border-top-color: var(--color-accent-default);
+  border-radius: 50%;
+  animation: spin 700ms linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Hero Mini Preview ──────────────────────── */
+.hero-preview {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background: var(--primitive-parchment-950);
+  min-height: 320px;
+  display: flex; align-items: center;
+  padding: 4rem;
+  position: relative;
+  margin-bottom: 2rem;
+}
+.hero-preview::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 70% 40%, rgba(176,90,56,0.20) 0%, transparent 60%),
+    radial-gradient(ellipse at 10% 80%, rgba(95,133,90,0.12) 0%, transparent 50%);
+  pointer-events: none;
+}
+.hero-preview-content { position: relative; max-width: 520px; }
+.hero-eyebrow { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--primitive-terracotta-300); font-family: var(--font-body); margin-bottom: 1rem; }
+.hero-title { font-family: var(--font-display); font-size: 3.5rem; font-weight: 300; line-height: 1.1; letter-spacing: -0.03em; color: var(--primitive-parchment-100); margin-bottom: 0.5rem; }
+.hero-title em { font-style: italic; color: var(--primitive-terracotta-300); }
+.hero-script { font-family: var(--font-script); font-size: 3rem; color: var(--primitive-parchment-400); display: block; margin-bottom: 1.5rem; line-height: 1; }
+.hero-body { font-size: 0.9375rem; color: var(--primitive-parchment-500); line-height: 1.65; margin-bottom: 2rem; max-width: 44ch; font-family: var(--font-body); }
+.hero-btns { display: flex; gap: 1rem; }
+
+/* ── Spacing ────────────────────────────────── */
+.spacing-table { width: 100%; border-collapse: collapse; }
+.spacing-table th, .spacing-table td { text-align: left; padding: 0.625rem 1rem; border-bottom: 1px solid var(--color-border-subtle); font-family: var(--font-body); font-size: 0.8125rem; }
+.spacing-table th { font-size: 0.625rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-text-tertiary); }
+.spacing-bar { background: var(--color-accent-default); height: 8px; border-radius: 2px; display: inline-block; vertical-align: middle; }
+
+/* ── Scroll progress ────────────────────────── */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(to right, var(--primitive-terracotta-500), var(--primitive-gold-400));
+  transform-origin: left;
+  z-index: 9999;
+  transform: scaleX(0);
+  transition: transform 50ms;
+}
+
+/* ── Marquee ────────────────────────────────── */
+.marquee-track {
+  overflow: hidden; white-space: nowrap;
+  background: var(--primitive-parchment-950);
+  padding: 1rem 0;
+  border-radius: var(--radius-lg);
+}
+.marquee-inner { display: inline-flex; animation: marquee 20s linear infinite; }
+.marquee-item { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--primitive-parchment-500); padding: 0 2rem; font-family: var(--font-body); }
+.marquee-item span { color: var(--primitive-terracotta-400); margin-right: 2rem; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ── Service Circle Cards ───────────────────── */
+.service-circles { display: flex; gap: 2rem; flex-wrap: wrap; }
+.service-circle-item { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
+.service-circle-img {
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: var(--color-bg-muted);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.5rem;
+  border: 3px solid var(--color-border-subtle);
+  transition: border-color 200ms, transform 300ms var(--ease-spring);
+  overflow: hidden;
+  cursor: pointer;
+}
+.service-circle-img:hover { border-color: var(--color-accent-default); transform: scale(1.05); }
+.service-circle-name { font-family: var(--font-display); font-size: 1rem; font-weight: 500; color: var(--color-text-primary); text-align: center; }
+
+/* ── Arch Image Frame ───────────────────────── */
+.arch-frame {
+  width: 160px;
+  background: var(--color-bg-muted);
+  border-radius: 80px 80px 16px 16px;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3rem;
+  border: 2px solid var(--color-border-subtle);
+}
+.arch-frames { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+.arch-frame-sm { width: 100px; border-radius: 50px 50px 10px 10px; }
+.arch-frame-lg { width: 220px; border-radius: 110px 110px 20px 20px; }
+
+/* ── Accordion ──────────────────────────────── */
+.accordion { max-width: 560px; }
+.accordion-item { border-bottom: 1px solid var(--color-border-subtle); }
+.accordion-btn {
+  width: 100%; display: flex; justify-content: space-between; align-items: center;
+  padding: 1.25rem 0;
+  background: none; border: none; cursor: pointer;
+  font-family: var(--font-display); font-size: 1.125rem; font-weight: 500;
+  color: var(--color-text-primary); text-align: left;
+  transition: color 200ms;
+}
+.accordion-btn:hover { color: var(--color-text-accent); }
+.accordion-btn .icon { font-size: 1.25rem; transition: transform 300ms var(--ease-luxury); }
+.accordion-body { padding: 0 0 1.25rem; font-size: 0.9375rem; color: var(--color-text-secondary); line-height: 1.65; font-family: var(--font-body); }
+
+/* ── Pricing ────────────────────────────────── */
+.pricing-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.pricing-card {
+  padding: 2rem;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface-1);
+}
+.pricing-card.featured {
+  background: var(--primitive-parchment-950);
+  color: var(--primitive-parchment-100);
+  border-color: transparent;
+  box-shadow: var(--shadow-xl);
+  transform: translateY(-8px);
+}
+.pricing-tier { font-size: 0.625rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-text-accent); font-family: var(--font-body); margin-bottom: 0.75rem; }
+.pricing-card.featured .pricing-tier { color: var(--primitive-terracotta-300); }
+.pricing-name { font-family: var(--font-display); font-size: 1.875rem; font-weight: 300; margin-bottom: 0.5rem; }
+.pricing-price { font-family: var(--font-display); font-size: 3rem; font-weight: 300; line-height: 1; margin-bottom: 0.25rem; }
+.pricing-price sup { font-size: 1.25rem; font-weight: 500; }
+.pricing-period { font-size: 0.75rem; color: var(--color-text-tertiary); font-family: var(--font-body); margin-bottom: 1.5rem; }
+.pricing-card.featured .pricing-period { color: var(--primitive-parchment-600); }
+.pricing-features { list-style: none; display: flex; flex-direction: column; gap: 0.625rem; margin-bottom: 2rem; }
+.pricing-features li { font-size: 0.875rem; color: var(--color-text-secondary); font-family: var(--font-body); display: flex; align-items: center; gap: 0.5rem; }
+.pricing-card.featured .pricing-features li { color: var(--primitive-parchment-400); }
+.pricing-features li::before { content: '✓'; color: var(--color-text-accent); font-weight: 700; font-size: 0.75rem; }
+.pricing-card.featured .pricing-features li::before { color: var(--primitive-terracotta-300); }
+
+/* ── Toast ──────────────────────────────────── */
+.toast-preview { display: flex; flex-direction: column; gap: 0.75rem; max-width: 360px; }
+.toast {
+  display: flex; align-items: flex-start; gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: var(--primitive-parchment-950);
+  border-radius: var(--radius-xl);
+  border-left: 3px solid var(--color-accent-default);
+  box-shadow: var(--shadow-xl);
+  font-family: var(--font-body);
+}
+.toast-icon { font-size: 1.125rem; flex-shrink: 0; }
+.toast-title { font-size: 0.875rem; font-weight: 700; color: var(--primitive-parchment-100); margin-bottom: 0.125rem; }
+.toast-msg { font-size: 0.8125rem; color: var(--primitive-parchment-500); line-height: 1.45; }
+.toast-success { border-left-color: var(--primitive-sage-500); }
+.toast-error { border-left-color: #C04040; }
+
+/* ── Utilities ──────────────────────────────── */
+.token-chip {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6875rem;
+  background: var(--color-bg-muted);
+  padding: 0.2em 0.5em;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+}
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+</style>
+</head>
+
+<body>
+<!-- Scroll Progress -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- Sidebar Nav -->
+<nav class="sg-nav">
+  <span class="sg-nav-logo">Brit's</span>
+
+  <span class="sg-nav-label">Foundation</span>
+  <a href="#colors">Colors</a>
+  <a href="#typography">Typography</a>
+  <a href="#spacing">Spacing</a>
+  <a href="#shadows">Shadows & Radius</a>
+  <a href="#motion">Motion</a>
+
+  <span class="sg-nav-label">Components</span>
+  <a href="#navigation">Navigation</a>
+  <a href="#buttons">Buttons</a>
+  <a href="#forms">Forms</a>
+  <a href="#cards">Cards</a>
+  <a href="#badges">Badges & Tags</a>
+  <a href="#tabs">Tabs</a>
+  <a href="#accordion">Accordion</a>
+  <a href="#pricing">Pricing</a>
+  <a href="#alerts">Alerts & Toast</a>
+
+  <span class="sg-nav-label">Patterns</span>
+  <a href="#hero">Hero</a>
+  <a href="#marquee">Marquee</a>
+  <a href="#images">Image Frames</a>
+  <a href="#dividers">Dividers</a>
+</nav>
+
+<!-- Main Content -->
+<main class="main-content">
+
+  <!-- Page Header -->
+  <div class="sg-page-header">
+    <div class="sg-page-header-eyebrow">Design System v1.0</div>
+    <h1>Brit's Med <em>Spa</em></h1>
+    <div class="sg-page-header-sub">Style Guide</div>
+    <p>A complete visual language for a luxury medical aesthetics experience. Warm, intimate, and refined.</p>
+    <div class="sg-meta-pills">
+      <span class="sg-meta-pill">Next.js 16.2</span>
+      <span class="sg-meta-pill">Tailwind v4</span>
+      <span class="sg-meta-pill">React 19</span>
+      <span class="sg-meta-pill">TypeScript</span>
+      <span class="sg-meta-pill">Cormorant Garamond</span>
+      <span class="sg-meta-pill">Great Vibes</span>
+      <span class="sg-meta-pill">Lato</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       COLORS
+       ═══════════════════════════════════════ -->
+  <section class="sg-section" id="colors">
+    <h2 class="sg-section-title">Colors</h2>
+    <p class="sg-section-desc">Rooted in warm organic earth tones — parchment ivories, terracotta clay, dusty blush, muted sage, and soft gold. Every shade carries warmth and refinement.</p>
+
+    <!-- Parchment -->
+    <div class="sg-subsection">
+      <div class="sg-subsection-title">Parchment — Neutral Foundation</div>
+      <div class="swatch-row">
+        <div class="swatch"><div class="swatch-color" style="background:#FDFAF5;"></div><div class="swatch-name">50</div><div class="swatch-hex">#FDFAF5</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#F7F3EC;"></div><div class="swatch-name">100</div><div class="swatch-hex">#F7F3EC</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#EDE6DA;"></div><div class="swatch-name">200</div><div class="swatch-hex">#EDE6DA</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#E1D4C2;"></div><div class="swatch-name">300</div><div class="swatch-hex">#E1D4C2</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#CFBFAB;"></div><div class="swatch-name">400</div><div class="swatch-hex">#CFBFAB</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#B8A48E;"></div><div class="swatch-name">500</div><div class="swatch-hex">#B8A48E</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#9C8872;"></div><div class="swatch-name">600</div><div class="swatch-hex">#9C8872</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#7A6A58;"></div><div class="swatch-name">700</div><div class="swatch-hex">#7A6A58</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#574D40;"></div><div class="swatch-name">800</div><div class="swatch-hex">#574D40</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#312C26;"></div><div class="swatch-name">900</div><div class="swatch-hex">#312C26</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#1A1712;"></div><div class="swatch-name">950</div><div class="swatch-hex">#1A1712</div></div>
+      </div>
+    </div>
+
+    <!-- Terracotta -->
+    <div class="sg-subsection">
+      <div class="sg-subsection-title">Terracotta — Primary Accent</div>
+      <div class="swatch-row">
+        <div class="swatch"><div class="swatch-color" style="background:#FBF3EE;"></div><div class="swatch-name">50</div><div class="swatch-hex">#FBF3EE</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#F5E0D3;"></div><div class="swatch-name">100</div><div class="swatch-hex">#F5E0D3</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#E8BFA7;"></div><div class="swatch-name">200</div><div class="swatch-hex">#E8BFA7</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#D9987A;"></div><div class="swatch-name">300</div><div class="swatch-hex">#D9987A</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#C97655;"></div><div class="swatch-name">400</div><div class="swatch-hex">#C97655</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#B05A38;" style="position:relative;"></div><div class="swatch-name" style="font-weight:700;color:var(--color-text-accent)">500 ★</div><div class="swatch-hex">#B05A38</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#8E4629;"></div><div class="swatch-name">600</div><div class="swatch-hex">#8E4629</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#6B341D;"></div><div class="swatch-name">700</div><div class="swatch-hex">#6B341D</div></div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <!-- Blush -->
+      <div class="sg-subsection">
+        <div class="sg-subsection-title">Blush — Secondary Accent</div>
+        <div class="swatch-row">
+          <div class="swatch"><div class="swatch-color" style="background:#F7E5E0;"></div><div class="swatch-name">100</div><div class="swatch-hex">#F7E5E0</div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#ECC8BE;"></div><div class="swatch-name">200</div><div class="swatch-hex">#ECC8BE</div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#DEAB9E;"></div><div class="swatch-name">300</div><div class="swatch-hex">#DEAB9E</div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#CD8E81;"></div><div class="swatch-name">400</div><div class="swatch-hex">#CD8E81</div></div>
+        </div>
+      </div>
+      <!-- Sage -->
+      <div class="sg-subsection">
+        <div class="sg-subsection-title">Sage — Wellness Accent</div>
+        <div class="swatch-row">
+          <div class="swatch"><div class="swatch-color" style="background:#DDE8DB;"></div><div class="swatch-name">100</div><div class="swatch-hex">#DDE8DB</div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#BDD0B9;"></div><div class="swatch-name">200</div><div class="swatch-hex">#BDD0B9</div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#5F855A;"></div><div class="swatch-name">500</div><div class="swatch-hex">#5F855A</div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#4A6B44;"></div><div class="swatch-name">600</div><div class="swatch-hex">#4A6B44</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gold -->
+    <div class="sg-subsection">
+      <div class="sg-subsection-title">Gold — Premium Accent</div>
+      <div class="swatch-row" style="max-width:400px">
+        <div class="swatch"><div class="swatch-color" style="background:#F3E8CE;"></div><div class="swatch-name">100</div><div class="swatch-hex">#F3E8CE</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#E5CC9C;"></div><div class="swatch-name">200</div><div class="swatch-hex">#E5CC9C</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#D4AF6E;"></div><div class="swatch-name">300</div><div class="swatch-hex">#D4AF6E</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#C09145;"></div><div class="swatch-name">400</div><div class="swatch-hex">#C09145</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#A37430;"></div><div class="swatch-name">500</div><div class="swatch-hex">#A37430</div></div>
+      </div>
+    </div>
+
+    <!-- Semantic -->
+    <div class="sg-subsection">
+      <div class="sg-subsection-title">Semantic Roles</div>
+      <div class="swatch-row" style="max-width:700px">
+        <div class="swatch"><div class="swatch-color" style="background:#FDFAF5;border:1px solid #E1D4C2"></div><div class="swatch-name">bg-base</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#F7F3EC;border:1px solid #E1D4C2"></div><div class="swatch-name">bg-subtle</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#FFFFFF;border:1px solid #E1D4C2"></div><div class="swatch-name">surface-1</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#1A1712;"></div><div class="swatch-name" style="color:#B8A48E">bg-inverse</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#B05A38;"></div><div class="swatch-name">accent</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#DEAB9E;"></div><div class="swatch-name">blush</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#C09145;"></div><div class="swatch-name">gold</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#5F855A;"></div><div class="swatch-name">sage</div></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       TYPOGRAPHY
+       ═══════════════════════════════════════ -->
+  <section class="sg-section" id="typography">
+    <h2 class="sg-section-title">Typography</h2>
+    <p class="sg-section-desc">Three-font system: <strong>Cormorant Garamond</strong> for display elegance, <strong>Great Vibes</strong> for script warmth, and <strong>Lato</strong> for clean body legibility.</p>
+
+    <div class="type-specimen">
+      <div class="type-meta">Display XL — Cormorant Garamond Light 300 / 96px / -0.04em</div>
+      <div class="type-sample-display-xl">The Art of<br>Natural Beauty.</div>
+    </div>
+
+    <div class="type-specimen">
+      <div class="type-meta">Display LG — Cormorant Garamond Light 300 / 72px / -0.03em</div>
+      <div class="type-sample-display-lg">Revitalize Your Glow.</div>
+    </div>
+
+    <div class="type-specimen">
+      <div class="type-meta">Script XL — Great Vibes 400 / 72px</div>
+      <div class="type-sample-script-xl">Breathe.</div>
+    </div>
+
+    <div class="type-specimen">
+      <div class="type-meta">Script LG — Great Vibes / Used for taglines, pull-quotes, section dividers</div>
+      <div class="type-sample-script-lg">Just Breathe, we've got you.</div>
+    </div>
+
+    <div class="grid-2">
+      <div class="type-specimen">
+        <div class="type-meta">Heading XL — Cormorant Medium 500 / 36px</div>
+        <div class="type-sample-h1">Our Top Services</div>
+      </div>
+      <div class="type-specimen">
+        <div class="type-meta">Heading LG — Cormorant Medium 500 / 30px</div>
+        <div class="type-sample-h2">Meet the Dream Team</div>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="type-specimen">
+        <div class="type-meta">Heading MD — 24px</div>
+        <div class="type-sample-h3">Book an Appointment</div>
+      </div>
+      <div class="type-specimen">
+        <div class="type-meta">Heading SM — 20px / Semibold</div>
+        <div class="type-sample-h4">Diamond Package</div>
+      </div>
+      <div class="type-specimen">
+        <div class="type-meta">Label — Lato Bold / Spaced Uppercase</div>
+        <div class="type-sample-label">Meet the Team</div>
+      </div>
+    </div>
+
+    <div class="type-specimen">
+      <div class="type-meta">Body LG — Lato Light 300 / 18px / 1.65 leading</div>
+      <div class="type-sample-body-lg">At Brit's Med Spa, we offer a variety of products and treatments that can help soften signs of aging and improve the health and appearance of your skin. Our services are comprehensive, and we are dedicated to providing an exceptional experience.</div>
+    </div>
+
+    <div class="grid-2">
+      <div class="type-specimen">
+        <div class="type-meta">Body — Lato Regular / 16px</div>
+        <div class="type-sample-body">Our team of skilled and dedicated licensed aestheticians and nurses are committed to ongoing education in the latest innovative technologies and cutting-edge skincare products.</div>
+      </div>
+      <div class="type-specimen">
+        <div class="type-meta">Body SM + Caption</div>
+        <div class="type-sample-body-sm" style="margin-bottom:0.75rem">Prices shown are starting rates and may vary based on treatment duration and consultation.</div>
+        <div class="type-sample-caption">* Results may vary. Consult with our team for personalized recommendations.</div>
+      </div>
+    </div>
+
+    <!-- Type Pairing Example -->
+    <div class="sg-subsection" style="margin-top:3rem">
+      <div class="sg-subsection-title">Pairing Example — Hero Section</div>
+      <div class="type-specimen" style="background:var(--color-bg-subtle)">
+        <div class="type-sample-label" style="color:var(--color-text-accent);margin-bottom:0.5rem">Medical Aesthetics &amp; Wellness</div>
+        <div style="font-family:var(--font-display);font-size:3rem;font-weight:300;line-height:1.1;letter-spacing:-0.02em;margin-bottom:0.5rem">
+          Helping You Age<br><em style="font-style:italic">Gracefully</em>
+        </div>
+        <div style="font-family:var(--font-script);font-size:2.5rem;color:var(--color-text-accent);margin-bottom:1rem">Look your best self.</div>
+        <div class="type-sample-body-lg" style="max-width:52ch;color:var(--color-text-secondary)">Helping you age gracefully and look like the best version of you with treatments tailored to your unique skin journey.</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       SPACING
+       ═══════════════════════════════════════ -->
+  <section class="sg-section" id="spacing">
+    <h2 class="sg-section-title">Spacing</h2>
+    <p class="sg-section-desc">4px base unit scale. All spacing tokens map directly to Tailwind classes (e.g., <span class="token-chip">--space-4</span> → 16px → <span class="token-chip">p-4</span>).</p>
+
+    <table class="spacing-table">
+      <thead><tr><th>Token</th><th>Class</th><th>Value</th><th>Visual</th><th>Usage</th></tr></thead>
+      <tbody>
+        <tr><td><span class="token-chip">--space-1</span></td><td><span class="token-chip">p-1 / gap-1</span></td><td>4px</td><td><span class="spacing-bar" style="width:4px"></span></td><td>Icon gaps, tight nudges</td></tr>
+        <tr><td><span class="token-chip">--space-2</span></td><td><span class="token-chip">p-2 / gap-2</span></td><td>8px</td><td><span class="spacing-bar" style="width:8px"></span></td><td>Badge padding, inline gaps</td></tr>
+        <tr><td><span class="token-chip">--space-3</span></td><td><span class="token-chip">p-3 / gap-3</span></td><td>12px</td><td><span class="spacing-bar" style="width:12px"></span></td><td>Input inner padding</td></tr>
+        <tr><td><span class="token-chip">--space-4</span></td><td><span class="token-chip">p-4 / gap-4</span></td><td>16px</td><td><span class="spacing-bar" style="width:16px"></span></td><td>Card body padding, form gaps</td></tr>
+        <tr><td><span class="token-chip">--space-6</span></td><td><span class="token-chip">p-6 / gap-6</span></td><td>24px</td><td><span class="spacing-bar" style="width:24px"></span></td><td>Section inner padding</td></tr>
+        <tr><td><span class="token-chip">--space-8</span></td><td><span class="token-chip">p-8 / gap-8</span></td><td>32px</td><td><span class="spacing-bar" style="width:32px"></span></td><td>Card padding (lg), grid gaps</td></tr>
+        <tr><td><span class="token-chip">--space-12</span></td><td><span class="token-chip">p-12</span></td><td>48px</td><td><span class="spacing-bar" style="width:48px"></span></td><td>Section top/bottom padding</td></tr>
+        <tr><td><span class="token-chip">--space-16</span></td><td><span class="token-chip">p-16</span></td><td>64px</td><td><span class="spacing-bar" style="width:64px"></span></td><td>Page section spacing</td></tr>
+        <tr><td><span class="token-chip">--space-20</span></td><td><span class="token-chip">py-20</span></td><td>80px</td><td><span class="spacing-bar" style="width:80px"></span></td><td>Hero padding, section breaks</td></tr>
+        <tr><td><span class="token-chip">--space-32</span></td><td><span class="token-chip">py-32</span></td><td>128px</td><td><span class="spacing-bar" style="width:120px"></span></td><td>Major section separators</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       SHADOWS & RADIUS
+       ═══════════════════════════════════════ -->
+  <section class="sg-section" id="shadows">
+    <h2 class="sg-section-title">Shadows &amp; Border Radius</h2>
+    <p class="sg-section-desc">Warm-tinted shadows (brown undertone vs. cold gray). Radius scale runs from sharp to pill — arch shape is a key brand motif.</p>
+
+    <div class="sg-subsection">
+      <div class="sg-subsection-title">Shadow Scale</div>
+      <div class="shadow-examples">
+        <div class="shadow-box" style="box-shadow:0 1px 2px 0 rgba(44,33,24,0.06)"><div class="shadow-label">xs</div></div>
+        <div class="shadow-box" style="box-shadow:var(--shadow-sm)"><div class="shadow-label">sm</div></div>
+        <div class="shadow-box" style="box-shadow:var(--shadow-md)"><div class="shadow-label">md</div></div>
+        <div class="shadow-box" style="box-shadow:var(--shadow-lg)"><div class="shadow-label">lg</div></div>
+        <div class="shadow-box" style="box-shadow:var(--shadow-xl)"><div class="shadow-label">xl</div></div>
+        <div class="shadow-box" style="box-shadow:var(--shadow-2xl)"><div class="shadow-label">2xl</div></div>
+        <div class="shadow-box" style="box-shadow:0 0 32px 0 rgba(176,90,56,0.20);border:1px solid var(--primitive-terracotta-200)"><div class="shadow-label">glow</div></div>
+      </div>
+    </div>
+
+    <div class="sg-subsection" style="margin-top:3rem">
+      <div class="sg-subsection-title">Border Radius</div>
+      <div class="radius-examples">
+        <div class="radius-box" style="border-radius:0"><div class="radius-label">none</div></div>
+        <div class="radius-box" style="border-radius:0.25rem"><div class="radius-label">sm<br>4px</div></div>
+        <div class="radius-box" style="border-radius:0.5rem"><div class="radius-label">md<br>8px</div></div>
+        <div class="radius-box" style="border-radius:0.75rem"><div class="radius-label">lg<br>12px</div></div>
+        <div class="radius-box" style="border-radius:1rem"><div class="radius-label">xl<br>16px</div></div>
+        <div class="radius-box" style="border-radius:1.5rem"><div class="radius-label">2xl<br>24px</div></div>
+        <div class="radius-box" style="border-radius:9999px"><div class="radius-label">pill</div></div>
+        <div class="arch-frame arch-frame-sm" style="width:80px;height:80px;border-radius:50px 50px 8px 8px"><div class="radius-label" style="font-size:0.5rem;color:var(--color-text-tertiary)">arch</div></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       MOTION
+       ═══════════════════════════════════════ -->
+  <section class="sg-section" id="motion">
+    <h2 class="sg-section-title">Motion</h2>
+    <p class="sg-section-desc">Purposeful and unhurried. Motion reinforces the spa's calm — never frantic. The <span class="token-chip">--ease-luxury</span> curve is the signature easing for primary interactions.</p>
+
+    <table class="spacing-table">
+      <thead><tr><th>Token</th><th>Curve</th><th>Usage</th></tr></thead>
+      <tbody>
+        <tr><td><span class="token-chip">--ease-luxury</span></td><td><span class="token-chip">cubic-bezier(0.16, 1, 0.3, 1)</span></td><td>Primary CTA hover, modal open — slow start, smooth settle</td></tr>
+        <tr><td><span class="token-chip">--ease-spring</span></td><td><span class="token-chip">cubic-bezier(0.34, 1.56, 0.64, 1)</span></td><td>Icon pop, circle hover, badge appear — slight overshoot</td></tr>
+        <tr><td><span class="token-chip">--ease-out</span></td><td><span class="token-chip">cubic-bezier(0, 0, 0.2, 1)</span></td><td>Dropdowns, tooltips entering</td></tr>
+        <tr><td><span class="token-chip">--ease-in-out</span></td><td><span class="token-chip">cubic-bezier(0.4, 0, 0.2, 1)</span></td><td>Page transitions, accordions</td></tr>
+      </tbody>
+    </table>
+    <br>
+    <table class="spacing-table">
+      <thead><tr><th>Token</th><th>Value</th><th>Usage</th></tr></thead>
+      <tbody>
+        <tr><td><span class="token-chip">--duration-fast</span></td><td>100ms</td><td>Micro-interactions (checkbox, toggle)</td></tr>
+        <tr><td><span class="token-chip">--duration-normal</span></td><td>200ms</td><td>Button hover, color transitions</td></tr>
+        <tr><td><span class="token-chip">--duration-slow</span></td><td>350ms</td><td>Card hover, dropdown</td></tr>
+        <tr><td><span class="token-chip">--duration-slower</span></td><td>500ms</td><td>Modal, drawer</td></tr>
+        <tr><td><span class="token-chip">--duration-slowest</span></td><td>800ms</td><td>Page section reveals</td></tr>
+        <tr><td><span class="token-chip">--duration-stately</span></td><td>1200ms</td><td>Hero entrance, marquee</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       NAVIGATION
+       ═══════════════════════════════════════ -->
+  <section class="sg-section" id="navigation">
+    <h2 class="sg-section-title">Navigation</h2>
+    <p class="sg-section-desc">Dark header with script logo. Always 80px tall on desktop, 64px on mobile. CTA lives in the header using accent outline style.</p>
+
+    <nav class="nav-example">
+      <span class="nav-brand">Brit's</span>
+      <ul class="nav-links">
+        <li><a href="#" class="active">Services</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Team</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+      <button class="nav-cta">Book Now</button>
+    </nav>
+    <div class="breadcrumb" style="padding:0.75rem 0">
+      <a href="#">Home</a>
+      <span class="breadcrumb-sep">›</span>
+      <a href="#">Services</a>
+      <span class="breadcrumb-sep">›</span>
+      <span class="breadcrumb-current">Facials</span>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       BUTTONS
+       ═══════════════════════════════════════ -->
+  <section class="sg-section" id="buttons">
+    <h2 class="sg-section-title">Buttons</h2>
+    <p class="sg-section-desc">No border-radius on primary buttons — sharp, editorial. Uppercase spaced text reinforces the luxury brand voice. Reserve pill shape for tags and secondary actions.</p>
+
+    <div class="sg-subsection">
+      <div class="sg-subsection-title">Variants</div>
+      <div class="btn-row">
+        <button class="btn btn-primary">Book an Appointment</button>
+        <button class="btn btn-secondary">View All Services</button>
+        <button class="btn btn-accent-outline">Learn More</button>
+        <button class="btn btn-primary btn-pill">Reserve Now</button>
+      </div>
+    </div>
+
+    <div class="sg-subsection">
+      <div class="sg-subsection-title">On Dark Background</div>
+      <div class="dark-bg">
+        <button class="btn btn-primary">Book Now</button>
+        <button class="btn btn-ghost">View Services</button>
+        <button class="btn btn-ghost btn-pill">Learn More →</button>
+      </div>
+    </div>
+
+    <div class="sg-subsection">
+      <div class="sg-subsection-title">Sizes</div>
+      <div class="btn-row" style="align-items:flex-end">
+        <button class="btn btn-primary btn-sm">Small</button>
+        <button class="btn btn-primary">Default</button>
+        <button class="btn btn-primary btn-lg">Large</button>
+        <button class="btn-icon">↑</button>
+        <button class="btn-icon" style="border-color:var(--color-accent-default);color:var(--color-accent-default)">♥</button>
+      </div>
+    </div>
+
+    <div class="sg-subsection">
+      <div class="sg-subsection-title">States</div>
+      <div class="btn-row">
+        <button class="btn btn-primary">Default</button>
+        <button class="btn btn-primary" style="opacity:0.6;cursor:not-allowed">Disabled</button>
+        <button class="btn btn-primary" style="background:var(--primitive-terracotta-600)">Hovered</button>
+        <button class="btn btn-primary" style="display:flex;align-items:center;gap:0.5rem"><span class="spinner" style="width:14px;height:14px;border-width:1.5px;border-color:rgba(255,255,255,0.3);border-top-color:#fff"></span> Loading</button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       FORMS
+       ═══════════════════════════════════════ -->
+  <section class="sg-section" id="forms">
+    <h2 class="sg-section-title">Form Elements</h2>
+    <p class="sg-section-desc">Clean inputs with warm border tones. Terracotta focus ring aligns with accent color. Uppercase labels with generous tracking.</p>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label class="form-label">First Name</label>
+        <input class="form-input" type="text" placeholder="Brittany">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Last Name</label>
+        <input class="form-input" type="text" placeholder="Elaine">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input class="form-input" type="email" placeholder="hello@example.com">
+        <span class="form-hint">We'll use this to confirm your appointment.</span>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Phone Number</label>
+        <input class="form-input" type="tel" placeholder="(555) 000-0000">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Preferred Service</label>
+        <select class="form-select">
+          <option>Select a service...</option>
+          <option>Facial Treatment</option>
+          <option>Botox / Filler</option>
+          <option>Microneedling</option>
+          <option>Chemical Peel</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" style="color:#C04040">Email (Error State)</label>
+        <input class="form-input error" type="email" value="not-an-email">
+        <span class="form-error-msg">Please enter a valid email address.</span>
+      </div>
+      <div class="form-group full">
+        <label class="form-label">Additional Notes</label>
+        <textarea class="form-textarea" placeholder="Let us know about any skin concerns, allergies, or questions..."></textarea>
+        <span class="form-hint">Optional — helps us prepare for your visit.</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       CARDS
+       ═══════════════════════════════════════ -->
+  <section class="sg-section" id="cards">
+    <h2 class="sg-section-title">Cards</h2>
+    <p class="sg-section-desc">Three card types: Service, Testimonial, and Team. All lift on hover with warm shadow. Keep image ratios consistent (service: 3:2, team avatar: circle).</p>
+
+    <div class="sg-subsection">
+      <div class="sg-subsection-title">Service Cards</div>
+      <div class="cards-grid">
+        <div class="card-service">
+          <div class="card-service-img">🧖</div>
+          <div class="card-service-body">
+            <div class="card-service-eyebrow">Skincare</div>
+            <div class="card-service-title">Signature Facial</div>
+            <div class="card-service-desc">A customized facial treatment tailored to your unique skin type and concerns.</div>
+            <div class="card-service-footer">
+              <span class="card-service-price">From $95</span>
+              <a href="#" class="card-service-link">Book →</a>
+            </div>
+          </div>
+        </div>
+        <div class="card-service">
+          <div class="card-service-img">💉</div>
+          <div class="card-service-body">
+            <div class="card-service-eyebrow">Injectables</div>
+            <div class="card-service-title">Botox &amp; Filler</div>
+            <div class="card-service-desc">Natural-looking results with board-certified practitioners in a clinical-grade environment.</div>
+            <div class="card-service-footer">
+              <span class="card-service-price">From $250</span>
+              <a href="#" class="card-service-link">Book →</a>
+            </div>
+          </div>
+        </div>
+        <div class="card-service">
+          <div class="card-service-img">✨</div>
+          <div class="card-service-body">
+            <div class="card-service-eyebrow">Wellness</div>
+            <div class="card-service-title">Diamond Package</div>
+            <div class="card-service-desc">Comprehensive wellness experience combining multiple luxury treatments.</div>
+            <div class="card-service-footer">
+              <span class="card-service-price">$325</span>
+              <a href="#" class="card-service-link">Reserve →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sg-subsection">
+      <div class="sg-subsection-title">Testimonial Cards</div>
+      <div class="cards-grid">
+        <div class="card-testimonial">
+          <span class="card-testimonial-quote">"</span>
+          <p class="card-testimonial-text">Brit's completely transformed my skin. I've never felt so confident. The team is knowledgeable and truly caring.</p>
+          <div class="card-testimonial-author">
+            <div class="card-testimonial-avatar">S</div>
+            <div>
+              <div class="card-testimonial-name">Sarah M.</div>
+              <div class="card-testimonial-role">Client since 2022</div>
+            </div>
+          </div>
+        </div>
+        <div class="card-testimonial">
+          <span class="card-testimonial-quote">"</span>
+          <p class="card-testimonial-text">I got rid of my wrinkles I had for 30 hours. I am so thankful. The Botox looked completely natural.</p>
+          <div class="card-testimonial-author">
+            <div class="card-testimonial-avatar">J</div>
+            <div>
+              <div class="card-testimonial-name">Jessica K.</div>
+              <div class="card-testimonial-role">Diamond Member</div>
+            </div>
+          </div>
+        </div>
+        <div class="card-testimonial">
+          <span class="card-testimonial-quote">"</span>
+          <p class="card-testimonial-text">The entire experience feels like a sanctuary. From the consultation to the treatment, every detail is perfect.</p>
+          <div class="card-testimonial-author">
+            <div class="card-testimonial-avatar">A</div>
+            <div>
+              <div class="card-testimonial-name">Amanda R.</div>
+              <div class="card-testimonial-role">Returning Client</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sg-subsection">
+      <div class="sg-subsection-title">Team Cards</div>
+      <div class="cards-grid">
+        <div class="card-team">
+          <div class="card-team-avatar">B</div>
+          <div class="card-team-name">Brittany Elaine</div>
+          <div class="card-team-role">Founder &amp; Lead Aesthetician</div>
+          <div class="card-team-bio">15+ years perfecting the art of natural enhancement. Certified in advanced injectables and skincare.</div>
+        </div>
+        <div class="card-team">
+          <div class="card-team-avatar">M</div>
+          <div class="card-team-name">Dr. Morgan Voss</div>
+          <div class="card-team-role">Medical Director</div>
+          <div class="card-team-bio">Board-certified physician overseeing all medical aesthetic procedures with a holistic approach.</div>
+        </div>
+        <div class="card-team">
+          <div class="card-team-avatar">L</div>
+          <div class="card-team-name">Layla Summers</div>
+          <div class="card-team-role">Wellness Coordinator</div>
+          <div class="card-team-bio">Specializing in body treatments and holistic wellness packages designed around your lifestyle.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       BADGES & TAGS
+       ═══════════════════════════════════════ -->
+  <section class="sg-section" id="badges">
+    <h2 class="sg-section-title">Badges &amp; Tags</h2>
+    <p class="sg-section-desc">Used for service categories, status, and labels. Always uppercase, always light-touch.</p>
+
+    <div class="badge-row">
+      <span class="badge badge-default">Default</span>
+      <span class="badge badge-accent">New Service</span>
+      <span class="badge badge-blush">Bestseller</span>
+      <span class="badge badge-sage">Wellness</span>
+      <span class="badge badge-gold">Premium</span>
+      <span class="badge badge-dark">Archived</span>
+    </div>
+    <div class="badge-row">
+      <span class="badge badge-accent badge-dot">Available Today</span>
+      <span class="badge badge-sage badge-dot">In Session</span>
+      <span class="badge badge-default badge-dot">Unavailable</span>
+    </div>
+    <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.5rem">
+      <span class="tag">Facials</span>
+      <span class="tag">Injectables</span>
+      <span class="tag">Body Treatments</span>
+      <span class="tag">Microneedling</span>
+      <span class="tag">Peels</span>
+      <span class="tag">Laser</span>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       TABS
+       ═══════════════════════════════════════ -->
+  <section class="sg-section" id="tabs">
+    <h2 class="sg-section-title">Tabs</h2>
+    <p class="sg-section-desc">Used for service tier selection (Silver / Gold / Diamond) and content filtering. Active state uses terracotta underline.</p>
+
+    <div class="tabs">
+      <button class="tab-btn">Silver</button>
+      <button class="tab-btn active">Diamond</button>
+      <button class="tab-btn">Gold</button>
+      <button class="tab-btn">All Services</button>
+    </div>
+    <div style="font-size:0.9375rem;color:var(--color-text-secondary);font-family:var(--font-body);line-height:1.65;max-width:48ch">
+      The Diamond package includes comprehensive wellness, luxury exclusivity, and access to all premium amenities starting at $325.
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       ACCORDION
+       ═══════════════════════════════════════ -->
+  <section class="sg-section" id="accordion">
+    <h2 class="sg-section-title">Accordion</h2>
+    <p class="sg-section-desc">Used for FAQs and service details. Display font headlines with body font answers. Clean bottom-border only.</p>
+
+    <div class="accordion">
+      <div class="accordion-item">
+        <button class="accordion-btn">How long does a Botox treatment take? <span class="icon">+</span></button>
+        <div class="accordion-body">Most Botox appointments take between 15–30 minutes. We recommend arriving 10 minutes early to complete your intake form and consult with your provider.</div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-btn">What should I do to prepare? <span class="icon">+</span></button>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-btn">Is there downtime after treatments? <span class="icon">+</span></button>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-btn">Do you offer membership packages? <span class="icon">+</span></button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       PRICING
+       ═══════════════════════════════════════ -->
+  <section class="sg-section" id="pricing">
+    <h2 class="sg-section-title">Pricing</h2>
+    <p class="sg-section-desc">Three tiers. Featured card (Diamond) elevates on the Y-axis against a dark background. Uses display font for large price numerals.</p>
+
+    <div class="pricing-cards">
+      <div class="pricing-card">
+        <div class="pricing-tier">Silver</div>
+        <div class="pricing-name">Essential</div>
+        <div class="pricing-price"><sup>$</sup>95</div>
+        <div class="pricing-period">per session</div>
+        <ul class="pricing-features">
+          <li>Signature facial</li>
+          <li>Skin consultation</li>
+          <li>Product recommendations</li>
+        </ul>
+        <button class="btn btn-secondary" style="width:100%">Reserve</button>
+      </div>
+
+      <div class="pricing-card featured">
+        <div class="pricing-tier">Diamond ★</div>
+        <div class="pricing-name">Luxury</div>
+        <div class="pricing-price"><sup>$</sup>325</div>
+        <div class="pricing-period">per session</div>
+        <ul class="pricing-features">
+          <li>Comprehensive wellness</li>
+          <li>Luxury and exclusivity</li>
+          <li>Access to all amenities</li>
+          <li>Priority scheduling</li>
+          <li>Complimentary follow-up</li>
+        </ul>
+        <button class="btn btn-primary" style="width:100%">Reserve Now</button>
+      </div>
+
+      <div class="pricing-card">
+        <div class="pricing-tier">Gold</div>
+        <div class="pricing-name">Premium</div>
+        <div class="pricing-price"><sup>$</sup>185</div>
+        <div class="pricing-period">per session</div>
+        <ul class="pricing-features">
+          <li>Advanced facial treatment</li>
+          <li>Injectable consultation</li>
+          <li>Wellness add-ons</li>
+          <li>Member discounts</li>
+        </ul>
+        <button class="btn btn-secondary" style="width:100%">Reserve</button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       ALERTS & TOAST
+       ═══════════════════════════════════════ -->
+  <section class="sg-section" id="alerts">
+    <h2 class="sg-section-title">Alerts &amp; Toasts</h2>
+    <p class="sg-section-desc">Inline alerts use brand colors. Toasts appear bottom-right, dark background with accent left border.</p>
+
+    <div class="sg-subsection">
+      <div class="sg-subsection-title">Inline Alerts</div>
+      <div class="alert alert-info"><span class="alert-icon">✦</span> Your consultation is scheduled for tomorrow at 2:00 PM.</div>
+      <div class="alert alert-success"><span class="alert-icon">✓</span> Your appointment has been confirmed. See you soon!</div>
+      <div class="alert alert-warning"><span class="alert-icon">⚠</span> This service requires a patch test 48 hours in advance.</div>
+      <div class="alert alert-error"><span class="alert-icon">✕</span> We couldn't find an account with that email. Please try again.</div>
+    </div>
+
+    <div class="sg-subsection">
+      <div class="sg-subsection-title">Toast Notifications</div>
+      <div class="toast-preview">
+        <div class="toast">
+          <span class="toast-icon">📅</span>
+          <div>
+            <div class="toast-title">Appointment Booked</div>
+            <div class="toast-msg">Your facial is confirmed for March 24th at 11:00 AM.</div>
+          </div>
+        </div>
+        <div class="toast toast-success">
+          <span class="toast-icon" style="color:var(--primitive-sage-500)">✓</span>
+          <div>
+            <div class="toast-title">Profile Updated</div>
+            <div class="toast-msg">Your skin profile has been saved successfully.</div>
+          </div>
+        </div>
+        <div class="toast toast-error">
+          <span class="toast-icon" style="color:#C04040">✕</span>
+          <div>
+            <div class="toast-title">Booking Failed</div>
+            <div class="toast-msg">That time slot is no longer available. Please select another.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       HERO PREVIEW
+       ═══════════════════════════════════════ -->
+  <section class="sg-section" id="hero">
+    <h2 class="sg-section-title">Hero Pattern</h2>
+    <p class="sg-section-desc">Dark background with atmospheric glow. Script tagline beneath display headline. Two-button CTA group. Eyebrow label in terracotta sets context.</p>
+
+    <div class="hero-preview">
+      <div class="hero-preview-content">
+        <div class="hero-eyebrow">Medical Aesthetics &amp; Wellness</div>
+        <h1 class="hero-title">Revitalize, Rejuvenate,<br><em>Breathe.</em></h1>
+        <span class="hero-script">Just Breathe.</span>
+        <p class="hero-body">Helping you age gracefully and look like the best version of you. Expert aesthetics, done with care.</p>
+        <div class="hero-btns">
+          <button class="btn btn-primary">Book an Appointment</button>
+          <button class="btn btn-ghost">Our Services</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       MARQUEE
+       ═══════════════════════════════════════ -->
+  <section class="sg-section" id="marquee">
+    <h2 class="sg-section-title">Marquee / Ticker</h2>
+    <p class="sg-section-desc">Running service name ticker on dark strip. Appears between hero and about section. Creates motion and brand presence.</p>
+
+    <div class="marquee-track">
+      <div class="marquee-inner">
+        <span class="marquee-item"><span>✦</span> SERVICES</span>
+        <span class="marquee-item"><span>✦</span> SERVICES</span>
+        <span class="marquee-item"><span>✦</span> SERVICES</span>
+        <span class="marquee-item"><span>✦</span> SERVICES</span>
+        <span class="marquee-item"><span>✦</span> FACIALS</span>
+        <span class="marquee-item"><span>✦</span> BOTOX &amp; FILLER</span>
+        <span class="marquee-item"><span>✦</span> MICRONEEDLING</span>
+        <span class="marquee-item"><span>✦</span> CHEMICAL PEELS</span>
+        <span class="marquee-item"><span>✦</span> BODY TREATMENTS</span>
+        <span class="marquee-item"><span>✦</span> LASER THERAPY</span>
+        <span class="marquee-item"><span>✦</span> FACIALS</span>
+        <span class="marquee-item"><span>✦</span> BOTOX &amp; FILLER</span>
+        <span class="marquee-item"><span>✦</span> MICRONEEDLING</span>
+        <span class="marquee-item"><span>✦</span> CHEMICAL PEELS</span>
+        <span class="marquee-item"><span>✦</span> BODY TREATMENTS</span>
+        <span class="marquee-item"><span>✦</span> LASER THERAPY</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       IMAGE FRAMES
+       ═══════════════════════════════════════ -->
+  <section class="sg-section" id="images">
+    <h2 class="sg-section-title">Image Frames</h2>
+    <p class="sg-section-desc">Arch frames (arched top, flat bottom) are a signature brand motif — used for team portraits and feature images. Circles for service thumbnails.</p>
+
+    <div class="sg-subsection">
+      <div class="sg-subsection-title">Arch Frames — Team / Feature</div>
+      <div class="arch-frames">
+        <div class="arch-frame arch-frame-sm" style="font-size:1.5rem">👤</div>
+        <div class="arch-frame" style="font-size:2rem">👤</div>
+        <div class="arch-frame arch-frame-lg" style="font-size:3rem">👤</div>
+      </div>
+    </div>
+
+    <div class="sg-subsection">
+      <div class="sg-subsection-title">Service Circles — Top Services Row</div>
+      <div class="service-circles">
+        <div class="service-circle-item">
+          <div class="service-circle-img">🧖</div>
+          <div class="service-circle-name">Facials</div>
+        </div>
+        <div class="service-circle-item">
+          <div class="service-circle-img">💆</div>
+          <div class="service-circle-name">Massage</div>
+        </div>
+        <div class="service-circle-item">
+          <div class="service-circle-img">✨</div>
+          <div class="service-circle-name">Body Scrubs</div>
+        </div>
+        <div class="service-circle-item">
+          <div class="service-circle-img">💅</div>
+          <div class="service-circle-name">Manicures</div>
+        </div>
+        <div class="service-circle-item">
+          <div class="service-circle-img">💉</div>
+          <div class="service-circle-name">Injectables</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════
+       DIVIDERS
+       ═══════════════════════════════════════ -->
+  <section class="sg-section" id="dividers">
+    <h2 class="sg-section-title">Dividers</h2>
+    <p class="sg-section-desc">Thin hair-rule dividers. Ornamental dividers with script text for section transitions.</p>
+
+    <div class="divider"></div>
+
+    <div class="divider-ornament">
+      <span class="divider-ornament-text">Breathe</span>
+    </div>
+
+    <div class="divider-ornament">
+      <span style="font-size:0.75rem;letter-spacing:0.2em;text-transform:uppercase;font-family:var(--font-body);font-weight:700">Our Services</span>
+    </div>
+
+    <div style="margin-top:2rem;padding:1.5rem;background:var(--color-surface-2);border-radius:var(--radius-lg);border:1px solid var(--color-border-subtle)">
+      <p style="font-size:0.875rem;color:var(--color-text-secondary);font-family:var(--font-body)">
+        All dividers use <span class="token-chip">var(--color-border-subtle)</span> at 1px height.
+        Ornamental variants center a script or label text with flex-grow lines on either side.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<script>
+// Scroll progress bar
+const progress = document.getElementById('scrollProgress');
+document.addEventListener('scroll', () => {
+  const scrolled = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+  progress.style.transform = `scaleX(${scrolled})`;
+}, { passive: true });
+
+// Smooth active nav link
+const sections = document.querySelectorAll('.sg-section[id]');
+const navLinks = document.querySelectorAll('.sg-nav a[href^="#"]');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(a => {
+        a.style.color = '';
+        if (a.getAttribute('href') === '#' + entry.target.id) {
+          a.style.color = 'var(--primitive-parchment-100)';
+        }
+      });
+    }
+  });
+}, { rootMargin: '-10% 0px -85% 0px' });
+sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>

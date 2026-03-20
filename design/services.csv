@@ -1,0 +1,28 @@
+category,service_name,description,duration,price,popular
+Facials,Signature HydraFacial,"A multi-step treatment that cleanses, exfoliates, and hydrates the skin using vortex technology. Suitable for all skin types.",60 min,$175,Yes
+Facials,Brightening Vitamin C Facial,"Targets dullness and uneven skin tone with a high-potency Vitamin C infusion. Leaves skin glowing and luminous.",50 min,$145,No
+Facials,Anti-Aging Collagen Facial,"Stimulates collagen production to firm and plump the skin. Ideal for fine lines and loss of elasticity.",60 min,$165,Yes
+Facials,Acne Clarifying Facial,"Deep-cleansing treatment designed to reduce breakouts, unclog pores, and calm inflammation.",50 min,$135,No
+Facials,LED Light Therapy Facial,"Uses red and blue light wavelengths to target acne, redness, and signs of aging. Gentle and non-invasive.",45 min,$120,No
+Injectables,Botox – Forehead,"Smooths horizontal forehead lines with precision-placed botulinum toxin injections.",30 min,$299,Yes
+Injectables,Botox – Crow's Feet,"Softens fine lines around the eyes for a refreshed and youthful appearance.",20 min,$249,No
+Injectables,Botox – Glabellar Lines (11s),"Targets the frown lines between the brows for a relaxed and open expression.",20 min,$249,Yes
+Injectables,Lip Filler,"Adds volume, definition, and symmetry to the lips using hyaluronic acid filler.",30 min,$549,Yes
+Injectables,Cheek Filler,"Restores or enhances cheek volume for a lifted, contoured look.",45 min,$649,No
+Injectables,Jawline Filler,"Defines and sharpens the jawline using strategic filler placement.",45 min,$699,No
+Injectables,Under-Eye Filler (Tear Trough),"Addresses hollowness and dark circles under the eyes for a well-rested appearance.",30 min,$599,No
+Body Contouring,CoolSculpting – Abdomen,"Non-surgical fat reduction treatment that freezes and eliminates stubborn fat cells in the abdominal area.",60 min,$799,Yes
+Body Contouring,CoolSculpting – Flanks (Love Handles),"Targets and reduces fat along the sides and waist for a slimmer silhouette.",60 min,$699,No
+Body Contouring,Body Sculpting Wrap,"A detoxifying and firming body wrap that tightens skin and reduces the appearance of cellulite.",75 min,$225,No
+Body Contouring,Radio Frequency Skin Tightening,"Uses RF energy to heat deep layers of skin, stimulating collagen and tightening loose or sagging areas.",60 min,$350,Yes
+Skin Rejuvenation,Microneedling,"Creates micro-channels in the skin to stimulate collagen and elastin production. Improves texture, scars, and pores.",60 min,$350,Yes
+Skin Rejuvenation,Microneedling with PRP,"Combines microneedling with platelet-rich plasma for enhanced skin regeneration and glow.",90 min,$550,Yes
+Skin Rejuvenation,Chemical Peel – Light,"A superficial peel using AHA/BHA acids to refresh skin tone and texture with minimal downtime.",30 min,$120,No
+Skin Rejuvenation,Chemical Peel – Medium,"A TCA-based peel targeting deeper pigmentation, fine lines, and sun damage.",45 min,$225,No
+Skin Rejuvenation,Laser Skin Resurfacing,"Fractional laser treatment that reduces wrinkles, sun spots, and acne scars for dramatically smoother skin.",60 min,$499,No
+Skin Rejuvenation,IPL Photofacial,"Intense Pulsed Light therapy that targets sun damage, redness, and broken capillaries for even skin tone.",45 min,$299,Yes
+Wellness & Add-Ons,Complimentary Skin Consultation,"A one-on-one consultation with our licensed esthetician to assess your skin and build a personalized treatment plan.",30 min,Free,Yes
+Wellness & Add-Ons,Lymphatic Drainage Massage,"A gentle, therapeutic massage that stimulates the lymphatic system to reduce puffiness and promote detoxification.",60 min,$145,No
+Wellness & Add-Ons,Scalp Rejuvenation Treatment,"Nourishing scalp treatment using peptides and growth factors to stimulate circulation and hair health.",45 min,$125,No
+Wellness & Add-Ons,Eye Rejuvenation Add-On,"Targeted treatment for the delicate eye area to reduce puffiness, dark circles, and fine lines. Add to any facial.",20 min,$55,No
+Wellness & Add-Ons,Dermaplaning Add-On,"Manual exfoliation that removes dead skin cells and vellus hair for ultra-smooth skin. Add to any facial.",20 min,$45,Yes
