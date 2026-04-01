@@ -1,4 +1,4 @@
-# Brit's Med Spa — Component Specifications
+# Tiny Beauty & Wellness — Component Specifications
 
 Tech stack: **Next.js 16.2 · React 19 · Tailwind CSS v4 · TypeScript**
 

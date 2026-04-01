@@ -28,9 +28,9 @@ const greatVibes = Great_Vibes({
 });
 
 export const metadata: Metadata = {
-  title: "Britney's MedSpa | Luxury Skincare & Wellness in Ontario",
+  title: "Tiny Beauty & Wellness | Luxury Skincare & Wellness in Ontario",
   description:
-    "Experience luxury skincare, injectables, body contouring, and wellness treatments at Britney's MedSpa in Ontario. Complimentary consultations every Friday.",
+    "Experience luxury skincare, injectables, body contouring, and wellness treatments at Tiny Beauty & Wellness in Ontario. Complimentary consultations every Friday.",
 };
 
 export default function RootLayout({

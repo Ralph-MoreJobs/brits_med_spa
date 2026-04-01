@@ -8,7 +8,7 @@ export default function Footer() {
           {/* Brand column */}
           <div>
             <Link href="/" className="font-script text-3xl text-parchment-100">
-              Britney&apos;s
+              Tiny Beauty &amp; Wellness
             </Link>
             <p className="mt-3 text-sm leading-relaxed text-parchment-500">
               Luxury skincare, injectables, and wellness treatments in the heart
@@ -48,7 +48,7 @@ export default function Footer() {
               Contact
             </h3>
             <ul className="mt-4 flex flex-col gap-3 text-sm text-parchment-500">
-              <li>info@britneymedspa.com</li>
+              <li>info@tinybeautywellness.com</li>
               <li>(905) 555-0123</li>
               <li>Mon – Sat: 9:00 AM – 7:00 PM</li>
               <li>Sun: 11:00 AM – 5:00 PM</li>
@@ -71,7 +71,7 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="mt-12 border-t border-parchment-800 pt-6 text-center">
           <p className="text-xs text-parchment-600">
-            &copy; 2026 Britney&apos;s MedSpa. All rights reserved.
+            &copy; 2026 Tiny Beauty &amp; Wellness. All rights reserved.
           </p>
         </div>
       </div>

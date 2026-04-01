@@ -13,7 +13,7 @@ export default function AboutPage() {
         eyebrow="Our Story"
         title="Where Beauty Meets"
         titleItalic="Serenity"
-        body="Founded on a passion for personalized care and clinical excellence, Britney's MedSpa is Ontario's destination for luxury aesthetic treatments."
+        body="Founded on a passion for personalized care and clinical excellence, Tiny Beauty & Wellness is Ontario's destination for luxury aesthetic treatments."
         showButtons={false}
         compact
       />

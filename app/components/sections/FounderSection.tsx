@@ -11,7 +11,7 @@ export default function FounderSection() {
           <div className="relative aspect-[3/4] overflow-hidden rounded-2xl">
             <Image
               src={images.about.founder}
-              alt="Britney, Founder of Britney's MedSpa"
+              alt="Britney, Founder of Tiny Beauty & Wellness"
               fill
               className="object-cover"
               sizes="(max-width: 768px) 100vw, 50vw"
@@ -38,7 +38,7 @@ export default function FounderSection() {
                 there had to be a better way.
               </p>
               <p>
-                In 2026, she opened the doors of Britney&apos;s MedSpa in Ontario with
+                In 2026, she opened the doors of Tiny Beauty &amp; Wellness in Ontario with
                 a simple vision — a place where cutting-edge aesthetic science lives
                 alongside genuine human connection. A place where every client
                 is seen, heard, and celebrated.

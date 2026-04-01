@@ -33,7 +33,7 @@ export default function Nav() {
 
       {/* Logo */}
       <Link href="/" className="font-script text-[2rem] text-parchment-100">
-        Britney&apos;s
+        Tiny Beauty &amp; Wellness
       </Link>
 
       {/* Desktop links */}

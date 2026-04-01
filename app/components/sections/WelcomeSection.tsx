@@ -8,7 +8,7 @@ export default function WelcomeSection() {
           Welcome
         </p>
         <h2 className="mt-4 font-display text-3xl font-light text-parchment-950 md:text-4xl">
-          Welcome to Britney&apos;s MedSpa
+          Welcome to Tiny Beauty &amp; Wellness
         </h2>
         <p className="mt-2 font-script text-xl text-parchment-700">
           where beauty meets serenity
