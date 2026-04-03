@@ -25,7 +25,7 @@ export default function HeroSection({
   return (
     <section
       className={`relative flex items-center overflow-hidden bg-parchment-950 ${
-        compact ? "min-h-[40vh]" : "min-h-[60vh] md:min-h-[70vh]"
+        compact ? "min-h-[55vh] md:min-h-[40vh]" : "min-h-[75vh] md:min-h-[70vh]"
       }`}
       id="main-content"
     >
@@ -34,7 +34,7 @@ export default function HeroSection({
         src={image}
         alt=""
         fill
-        className="object-cover opacity-45"
+        className="object-cover object-[center_top] opacity-45"
         priority
         sizes="100vw"
       />
